@@ -1,0 +1,74 @@
+<context>
+# Overview  
+The 3D Matrix Rain Starfield Effect is an immersive web-based visualization that combines the iconic Matrix digital rain aesthetic with the depth and motion dynamics of the Windows XP starfield screensaver. This product solves the need for unique, engaging visual effects that can captivate users on websites, portfolios, and digital art installations. It's designed for web developers, digital artists, creative technologists, and anyone looking to add a striking visual element to their projects. The value lies in creating a nostalgic yet futuristic experience that draws viewers into a three-dimensional space where Matrix-style characters fly toward them at varying speeds, creating depth and immersion.
+
+# Core Features  
+**3D Character System**: Renders Matrix-style characters (Katakana, Latin alphanumerics, special symbols) as three-dimensional geometry with configurable depth. This is important because it transforms the traditional flat Matrix rain into a spatial experience. The system continuously spawns characters from the far z-plane, animates them toward the camera, and despawns them when they pass the viewer's position.
+
+**Dynamic Motion Engine**: Characters move along the z-axis toward the viewer with varying speeds to create depth perception. Multiple speed layers ensure that faster characters appear closer while slower ones create background depth. Optional subtle x/y drift adds organic movement, and slow rotation on multiple axes enhances the 3D effect.
+
+**Luminescent Visual Effects**: Implements a green glow effect around characters that varies in brightness based on distance, with brighter characters appearing closer. Depth of field effects blur far characters while keeping near ones sharp. Color variations include the classic Matrix green (#00FF00) with subtle brightness/saturation changes and optional alternative themes.
+
+**Interactive Controls**: Provides a configuration panel for adjusting speed, density, color themes, and effects intensity. Mouse parallax creates subtle camera movement following cursor position. Keyboard controls include pause/resume, reset, and fullscreen toggle functionality.
+
+**Performance Optimization**: Uses object pooling for character reuse, instanced mesh rendering for identical geometries, frustum culling, and level of detail systems to maintain 60fps with 500-1000+ active characters.
+
+# User Experience  
+**Primary Personas**: Technical web developers seeking unique effects, digital artists creating immersive experiences, and creative technologists building interactive installations.
+
+**Key User Flows**: Users access the effect through a web page, immediately see characters flying toward them, can adjust settings through an intuitive control panel, and interact through mouse movement and keyboard shortcuts. The experience should feel immediately impressive while remaining customizable.
+
+**UI/UX Considerations**: The interface prioritizes the visual effect with minimal, non-intrusive controls. The configuration panel appears as an overlay that can be hidden. All interactions feel responsive and don't interrupt the visual flow. The effect scales appropriately across different screen sizes and maintains performance on various devices.
+</context>
+<PRD>
+# Technical Architecture  
+**Core Components**: SceneManager handles the three.js scene setup with perspective camera and WebGL renderer. CharacterPool manages object pooling for efficient character reuse. AnimationLoop coordinates the main render cycle and performance monitoring.
+
+**Character System**: CharacterGeometry creates 3D text geometry from font assets. CharacterMaterial implements custom shaders for glow effects and distance-based brightness. CharacterSet manages different character types and spawning logic.
+
+**Effects Pipeline**: GlowPass implements post-processing glow effects. MotionBlur adds trailing effects for fast-moving characters. DepthOfField creates distance-based focus effects. All effects use Three.js EffectComposer for efficient rendering.
+
+**Performance Systems**: InstancedMesh enables efficient rendering of multiple identical characters. BufferGeometry optimizes geometry management. Custom LOD system reduces detail for distant characters. Performance monitoring adjusts quality based on frame rate.
+
+**Infrastructure Requirements**: WebGL 2.0 support, modern browser compatibility (Chrome 90+, Firefox 88+, Safari 14+, Edge 90+). Font assets for 3D text creation. Build toolchain supporting ES6 modules and shader loading.
+
+# Development Roadmap  
+**Phase 1 - Core Engine**: Basic three.js scene setup with camera and renderer. Simple character spawning system with basic 3D text geometry. Linear movement along z-axis toward camera. Basic green emissive material without advanced effects. Simple object pooling for character reuse.
+
+**Phase 2 - Visual Enhancement**: Custom shader implementation for glow effects. Distance-based brightness variation. Multiple speed layers for depth perception. Basic post-processing pipeline setup. Color variation system with theme support.
+
+**Phase 3 - Interaction & Polish**: Configuration panel with real-time parameter adjustment. Mouse parallax camera movement. Keyboard control implementation. Performance optimization with LOD system. Mobile device optimization and responsive design.
+
+**Phase 4 - Advanced Features**: Motion blur and depth of field effects. Advanced particle effects on interaction. Audio visualization integration capabilities. Multiple character layers with parallax. VR mode support preparation.
+
+# Logical Dependency Chain
+**Foundation Layer**: Start with basic three.js scene setup and WebGL renderer configuration, as this is required for all subsequent development. Implement character geometry creation and basic material system before any visual effects.
+
+**Core Functionality**: Build the character spawning and movement system next, focusing on getting visible characters flying toward the camera. This creates the basic "starfield" effect that can be immediately tested and refined.
+
+**Performance Base**: Implement object pooling and basic optimization early, as this affects how all other systems are built. Design the architecture to support instanced rendering from the beginning.
+
+**Visual Effects Layer**: Add glow effects and distance-based brightness after core movement is working. These enhance the existing system without changing fundamental architecture.
+
+**Interaction Systems**: Implement controls and configuration after the visual system is stable. This allows for iterative testing and refinement of parameters.
+
+**Polish and Advanced Features**: Add motion blur, depth of field, and advanced interactions as final enhancements that build upon the stable foundation.
+
+# Risks and Mitigations  
+**Performance on Low-End Hardware**: Risk that effects may be too demanding for older GPUs or mobile devices. Mitigation includes implementing aggressive LOD systems, quality presets, and automatic performance scaling based on frame rate monitoring.
+
+**Browser Compatibility Issues**: Risk of WebGL incompatibility or shader compilation failures. Mitigation involves comprehensive testing across browsers, fallback to simpler Canvas 2D version if WebGL unavailable, and progressive enhancement approach.
+
+**Complex Shader Development**: Risk of spending too much time on advanced visual effects before core functionality works. Mitigation focuses on MVP with simple emissive materials first, then incrementally adding shader complexity.
+
+**Scope Creep in Visual Effects**: Risk of over-engineering the effects system before proving core concept. Mitigation emphasizes getting basic flying characters working quickly, then adding effects as separate, modular enhancements.
+
+# Appendix  
+**Three.js Key Dependencies**: InstancedMesh for efficient rendering, ShaderMaterial for custom effects, EffectComposer for post-processing, BufferGeometry for optimization, TextGeometry/FontLoader for 3D text creation.
+
+**Performance Targets**: 60fps with 500+ characters on GTX 1060 equivalent hardware, sub-16ms frame time, memory usage under 200MB, load time under 2 seconds.
+
+**Character Set Details**: Primary focus on Katakana characters for authentic Matrix aesthetic, Latin alphanumerics for readability, special symbols for variety, with support for custom glyph sets.
+
+**Shader Requirements**: Vertex shaders for character positioning and scaling, fragment shaders for glow effects and distance-based coloring, post-processing shaders for motion blur and depth of field.
+</PRD>

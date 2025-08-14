@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Field - Post-Processing Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+        }
+        
+        #controls {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px;
+            border: 1px solid #0f0;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+        
+        #controls button {
+            background: #000;
+            color: #0f0;
+            border: 1px solid #0f0;
+            padding: 5px 10px;
+            margin: 2px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        
+        #controls button:hover {
+            background: #0f0;
+            color: #000;
+        }
+        
+        #stats {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px;
+            border: 1px solid #0f0;
+            border-radius: 5px;
+            font-size: 11px;
+            min-width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div id="controls">
+        <h3>Post-Processing Controls</h3>
+        <div>
+            <button onclick="togglePostProcessing()">Toggle Post-Processing</button>
+            <button onclick="toggleBloom()">Toggle Bloom</button>
+            <button onclick="toggleDepthOfField()">Toggle Depth of Field</button>
+        </div>
+        <div>
+            Quality:
+            <button onclick="setQuality('low')">Low</button>
+            <button onclick="setQuality('medium')">Medium</button>
+            <button onclick="setQuality('high')">High</button>
+            <button onclick="setQuality('ultra')">Ultra</button>
+        </div>
+    </div>
+    
+    <div id="stats">
+        <div id="fps-counter">FPS: --</div>
+        <div id="post-processing-status">Post-Processing: Loading...</div>
+        <div id="bloom-status">Bloom: --</div>
+        <div id="dof-status">Depth of Field: --</div>
+        <div id="quality-status">Quality: --</div>
+        <div id="render-time">Render Time: --</div>
+    </div>
+
+    <script type="module">
+        import './src/index.js';
+        
+        // Global control functions
+        window.togglePostProcessing = function() {
+            if (window.postProcessing) {
+                const currentConfig = window.postProcessing.getConfig();
+                const newState = !currentConfig.enabled;
+                window.postProcessing.setEnabled(newState);
+                console.log('Post-processing', newState ? 'enabled' : 'disabled');
+            }
+        };
+        
+        window.toggleBloom = function() {
+            if (window.postProcessing) {
+                const currentConfig = window.postProcessing.getConfig();
+                const newState = !currentConfig.enableBloom;
+                window.postProcessing.setBloom(newState);
+                console.log('Bloom', newState ? 'enabled' : 'disabled');
+            }
+        };
+        
+        window.toggleDepthOfField = function() {
+            if (window.postProcessing) {
+                const currentConfig = window.postProcessing.getConfig();
+                const newState = !currentConfig.enableDepthOfField;
+                window.postProcessing.setDepthOfField(newState);
+                console.log('Depth of Field', newState ? 'enabled' : 'disabled');
+            }
+        };
+        
+        window.setQuality = function(level) {
+            if (window.postProcessing) {
+                window.postProcessing.setQuality(level);
+                console.log('Quality set to:', level);
+            }
+        };
+        
+        // Stats updater
+        function updateStats() {
+            if (window.matrixField && window.postProcessing) {
+                try {
+                    const perfInfo = window.matrixField.sceneManager.getPerformanceInfo();
+                    const config = window.postProcessing.getConfig();
+                    const stats = window.postProcessing.getStats();
+                    
+                    document.getElementById('fps-counter').textContent = `FPS: ${perfInfo?.fps || '--'}`;
+                    
+                    if (perfInfo?.postProcessing) {
+                        const pp = perfInfo.postProcessing;
+                        document.getElementById('post-processing-status').textContent = 
+                            `Post-Processing: ${pp.enabled ? 'ON' : 'OFF'}`;
+                        document.getElementById('bloom-status').textContent = 
+                            `Bloom: ${pp.bloomEnabled ? 'ON' : 'OFF'}`;
+                        document.getElementById('dof-status').textContent = 
+                            `Depth of Field: ${pp.depthOfFieldEnabled ? 'ON' : 'OFF'}`;
+                        document.getElementById('quality-status').textContent = 
+                            `Quality: ${pp.qualityLevel}`;
+                        document.getElementById('render-time').textContent = 
+                            `Render Time: ${pp.renderTime?.toFixed(2) || '--'}ms`;
+                    }
+                } catch (error) {
+                    console.error('Stats update error:', error);
+                }
+            }
+        }
+        
+        // Update stats every second
+        setInterval(updateStats, 1000);
+        
+        // Initial stats update after a delay
+        setTimeout(updateStats, 2000);
+        
+        console.log('Post-processing test page loaded');
+        console.log('Use the controls in the top-left to test post-processing effects');
+    </script>
+</body>
+</html>

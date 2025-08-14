@@ -1,0 +1,93 @@
+{
+	"meta": {
+		"generatedAt": "2025-08-13T23:12:52.854Z",
+		"tasksAnalyzed": 10,
+		"totalTasks": 10,
+		"analysisCount": 10,
+		"thresholdScore": 5,
+		"projectName": "Taskmaster",
+		"usedResearch": true
+	},
+	"complexityAnalysis": [
+		{
+			"taskId": 1,
+			"taskTitle": "Setup Three.js Scene and WebGL Infrastructure",
+			"complexityScore": 3,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "Break down the Three.js scene setup into: 1) WebGL renderer initialization with feature detection, 2) Scene and camera configuration, 3) Basic render loop implementation, 4) Window resize handling and viewport management. Focus on creating a robust foundation with proper error handling and WebGL compatibility checks.",
+			"reasoning": "Basic Three.js setup is well-documented with standard patterns. Complexity is low-medium due to WebGL compatibility requirements and proper architecture setup."
+		},
+		{
+			"taskId": 2,
+			"taskTitle": "Implement 3D Character Geometry System",
+			"complexityScore": 6,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "Split into: 1) Font loading system with Japanese font support, 2) TextGeometry creation and optimization, 3) Character set management (Katakana, Latin, symbols), 4) BufferGeometry optimization for performance, 5) Geometry pooling and disposal management. Ensure proper memory management and character template reuse.",
+			"reasoning": "Medium-high complexity due to font handling, Japanese character support, and geometry optimization requirements. Multiple technical challenges around text rendering and memory management."
+		},
+		{
+			"taskId": 3,
+			"taskTitle": "Create Basic Character Material and Rendering",
+			"complexityScore": 4,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "Organize into: 1) Basic emissive material setup with Matrix green color, 2) Opacity and transparency controls, 3) Material variant system for different character types, 4) Material disposal and reuse patterns. Prepare architecture for future shader upgrades.",
+			"reasoning": "Medium complexity involving Three.js material system understanding and preparation for future shader work. Straightforward but requires good architecture."
+		},
+		{
+			"taskId": 4,
+			"taskTitle": "Implement Object Pooling and Character Management",
+			"complexityScore": 7,
+			"recommendedSubtasks": 6,
+			"expansionPrompt": "Break down into: 1) CharacterPool class with configurable sizing, 2) Character lifecycle management (spawn/update/despawn), 3) Position and velocity state management, 4) Spawn rate and density controls, 5) Memory management and garbage collection prevention, 6) Performance monitoring for pool efficiency. Target 1000+ character support.",
+			"reasoning": "High complexity due to performance-critical object pooling, memory management, and state synchronization. Requires deep understanding of JavaScript GC and Three.js object lifecycle."
+		},
+		{
+			"taskId": 5,
+			"taskTitle": "Build Core Movement and Animation Engine",
+			"complexityScore": 6,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "Structure as: 1) AnimationLoop class with requestAnimationFrame management, 2) Z-axis movement system with configurable speeds, 3) Multi-layer speed system for depth perception, 4) Character rotation and optional drift effects, 5) Performance monitoring and frame rate optimization. Ensure smooth 60fps operation.",
+			"reasoning": "Medium-high complexity involving animation timing, performance optimization, and coordinating multiple movement systems. Critical for the core user experience."
+		},
+		{
+			"taskId": 6,
+			"taskTitle": "Implement Distance-Based Visual Effects",
+			"complexityScore": 8,
+			"recommendedSubtasks": 6,
+			"expansionPrompt": "Divide into: 1) Upgrade to ShaderMaterial architecture, 2) Distance calculation in vertex shaders, 3) Brightness variation in fragment shaders, 4) Glow effect implementation with emissive intensity, 5) Color variation within green spectrum, 6) Shader performance optimization and uniform management. Focus on efficient GPU utilization.",
+			"reasoning": "High complexity requiring custom shader development, GLSL programming, and performance optimization. Significant step up from basic materials to custom rendering pipeline."
+		},
+		{
+			"taskId": 7,
+			"taskTitle": "Add Post-Processing Pipeline",
+			"complexityScore": 7,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "Organize into: 1) EffectComposer setup with RenderPass foundation, 2) UnrealBloomPass integration for glow enhancement, 3) Depth of field implementation with BokehPass, 4) Effect intensity controls and toggle system, 5) Performance monitoring and hardware fallbacks. Ensure graceful degradation for lower-end devices.",
+			"reasoning": "High complexity involving post-processing pipeline understanding, render target management, and performance optimization. Builds on shader knowledge from previous tasks."
+		},
+		{
+			"taskId": 8,
+			"taskTitle": "Create Interactive Configuration Panel",
+			"complexityScore": 5,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "Structure as: 1) HTML/CSS overlay design with minimal aesthetic, 2) Real-time parameter binding to Three.js systems, 3) Control implementation (speed, density, themes, effects), 4) Panel show/hide with smooth transitions, 5) Preset configurations and responsive design. Focus on non-intrusive UX.",
+			"reasoning": "Medium complexity involving UI/UX design, real-time parameter binding, and responsive design. Requires coordination between DOM and WebGL systems."
+		},
+		{
+			"taskId": 9,
+			"taskTitle": "Implement Mouse and Keyboard Interactions",
+			"complexityScore": 5,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "Break into: 1) Mouse parallax camera movement with smooth interpolation, 2) Keyboard control system (pause, reset, fullscreen), 3) Touch gesture support for mobile devices, 4) Event handling, cleanup, and sensitivity configuration. Ensure cross-platform compatibility.",
+			"reasoning": "Medium complexity involving event handling, camera controls, and cross-platform input support. Requires understanding of both desktop and mobile interaction patterns."
+		},
+		{
+			"taskId": 10,
+			"taskTitle": "Optimize Performance and Add Advanced Features",
+			"complexityScore": 9,
+			"recommendedSubtasks": 7,
+			"expansionPrompt": "Divide into: 1) Level of Detail (LOD) system implementation, 2) Frustum culling for off-screen characters, 3) Instanced mesh rendering for identical geometries, 4) Automatic quality adjustment based on frame rate, 5) Motion blur with velocity-based trails, 6) Performance preset system (low/medium/high/ultra), 7) Error handling and graceful degradation. Target consistent 60fps across hardware tiers.",
+			"reasoning": "Very high complexity involving advanced graphics programming, performance profiling, and multiple optimization techniques. Requires deep Three.js knowledge and graphics programming expertise."
+		}
+	]
+}

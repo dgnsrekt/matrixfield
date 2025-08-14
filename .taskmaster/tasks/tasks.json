@@ -1,0 +1,689 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Setup Three.js Scene and WebGL Infrastructure",
+        "description": "Initialize the core Three.js scene with perspective camera, WebGL renderer, and basic infrastructure",
+        "details": "Create a Three.js scene with PerspectiveCamera (FOV 75, aspect ratio based on window, near 0.1, far 1000). Initialize WebGLRenderer with antialias, alpha, and powerPreference settings. Set up basic render loop with requestAnimationFrame. Configure viewport sizing and window resize handling. Ensure WebGL 2.0 compatibility with fallback detection. Create SceneManager class to encapsulate scene setup and management.",
+        "testStrategy": "Verify scene renders without errors, camera responds to window resize, WebGL context is properly initialized, and basic render loop maintains 60fps on target hardware",
+        "priority": "high",
+        "dependencies": [],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Initialize WebGL Renderer with Feature Detection",
+            "description": "Set up WebGLRenderer with proper configuration and WebGL 2.0 compatibility checks",
+            "dependencies": [],
+            "details": "Create WebGLRenderer with antialias, alpha, and powerPreference settings. Implement WebGL 2.0 feature detection with fallback to WebGL 1.0. Add proper error handling for WebGL context creation failures. Configure renderer settings for optimal performance and quality balance.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Configure Scene and Camera Setup",
+            "description": "Create Three.js scene and configure PerspectiveCamera with proper parameters",
+            "dependencies": [
+              "1.1"
+            ],
+            "details": "Initialize Three.js Scene object. Create PerspectiveCamera with FOV 75, aspect ratio based on window dimensions, near plane 0.1, and far plane 1000. Position camera appropriately for the Matrix rain effect. Set up basic scene hierarchy and coordinate system.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Implement Basic Render Loop",
+            "description": "Create the main render loop using requestAnimationFrame for smooth animation",
+            "dependencies": [
+              "1.2"
+            ],
+            "details": "Implement render loop with requestAnimationFrame for 60fps target. Create update/render cycle structure. Add basic frame timing and delta time calculation. Implement proper cleanup and disposal methods. Ensure render loop can be started, stopped, and restarted cleanly.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Add Viewport Management and Resize Handling",
+            "description": "Implement window resize handling and SceneManager class architecture",
+            "dependencies": [
+              "1.3"
+            ],
+            "details": "Create SceneManager class to encapsulate scene setup and management. Implement window resize event handling with proper camera aspect ratio and renderer size updates. Add viewport configuration methods. Ensure responsive behavior across different screen sizes and orientations. Include proper event listener cleanup.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Implement 3D Character Geometry System",
+        "description": "Create the core system for generating 3D text geometry from Matrix-style characters",
+        "details": "Load font assets using Three.js FontLoader (focus on Japanese fonts for Katakana). Create CharacterGeometry class that generates TextGeometry from character strings. Implement character set management for Katakana, Latin alphanumerics, and special symbols. Use BufferGeometry for optimization. Create reusable geometry templates for common characters to reduce memory usage. Implement proper disposal methods for geometry cleanup.",
+        "testStrategy": "Verify characters render as proper 3D geometry, font loading works correctly, character set contains appropriate Matrix-style glyphs, and memory usage remains stable with geometry reuse",
+        "priority": "high",
+        "dependencies": [
+          1
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement Font Loading System with Japanese Support",
+            "description": "Create FontLoader system with Japanese font support for Katakana characters",
+            "dependencies": [],
+            "details": "Use Three.js FontLoader to load Japanese fonts. Implement font caching and error handling. Support for Katakana character sets. Create font validation system to ensure proper character coverage. Handle font loading states and fallbacks.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Create CharacterGeometry Class with TextGeometry Generation",
+            "description": "Build core CharacterGeometry class that converts characters to 3D text geometry",
+            "dependencies": [
+              "2.1"
+            ],
+            "details": "Create CharacterGeometry class with TextGeometry generation methods. Implement character-to-geometry conversion pipeline. Handle geometry configuration (depth, bevel, size). Create geometry validation and error handling. Support multiple character input formats.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Implement Character Set Management System",
+            "description": "Create management system for Katakana, Latin alphanumerics, and special symbols",
+            "dependencies": [
+              "2.2"
+            ],
+            "details": "Define character sets for Katakana, Latin letters, numbers, and Matrix-style symbols. Create character validation and filtering. Implement character set switching and configuration. Add support for custom character additions. Create character frequency and usage tracking.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Optimize with BufferGeometry and Performance Enhancements",
+            "description": "Convert to BufferGeometry and implement performance optimizations",
+            "dependencies": [
+              "2.3"
+            ],
+            "details": "Convert TextGeometry to BufferGeometry for performance. Implement geometry simplification and optimization. Create efficient vertex buffer management. Add geometry compression where possible. Implement batching for similar geometries.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Implement Geometry Pooling and Disposal Management",
+            "description": "Create reusable geometry templates and memory management system",
+            "dependencies": [
+              "2.4"
+            ],
+            "details": "Create geometry template pool for common characters. Implement geometry reuse and caching system. Add proper disposal methods for cleanup. Create memory usage monitoring and optimization. Implement garbage collection prevention through object pooling.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Create Basic Character Material and Rendering",
+        "description": "Implement basic emissive materials for characters with green Matrix-style coloring",
+        "details": "Create CharacterMaterial class using MeshBasicMaterial with emissive green color (#00FF00). Implement basic opacity controls for distance-based fading. Set up material parameters for wireframe option and transparent rendering. Create material variants for different character types. Implement proper material disposal and reuse patterns. Prepare foundation for future shader-based enhancements.",
+        "testStrategy": "Verify characters render with correct green emissive appearance, opacity changes work smoothly, materials can be reused efficiently, and rendering performance meets baseline requirements",
+        "priority": "high",
+        "dependencies": [
+          2
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Create Base CharacterMaterial Class with Matrix Green Emissive",
+            "description": "Implement the core CharacterMaterial class using Three.js MeshBasicMaterial with proper Matrix-style green emissive color",
+            "dependencies": [],
+            "details": "Create CharacterMaterial class extending or wrapping MeshBasicMaterial. Set emissive color to Matrix green (#00FF00). Configure material for transparent rendering. Set up basic material properties including wireframe option. Ensure proper Three.js material initialization and parameter handling.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Implement Opacity and Transparency Controls",
+            "description": "Add opacity management system for distance-based fading and transparent rendering effects",
+            "dependencies": [
+              "3.1"
+            ],
+            "details": "Implement opacity control methods in CharacterMaterial class. Add distance-based fading calculations for characters moving toward camera. Configure transparent rendering with proper depth sorting. Create smooth opacity transitions. Add opacity animation support for future effects.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Create Material Variant System for Character Types",
+            "description": "Build system for creating and managing different material variants for various character types and states",
+            "dependencies": [
+              "3.2"
+            ],
+            "details": "Create material variant factory for different character types (foreground, background, special). Implement material parameter variations (brightness, opacity ranges, wireframe options). Add character state-based material switching. Create material configuration presets. Ensure consistent Matrix aesthetic across all variants.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Implement Material Disposal and Reuse Patterns",
+            "description": "Create efficient material management system with proper disposal and reuse to prevent memory leaks",
+            "dependencies": [
+              "3.3"
+            ],
+            "details": "Implement material pooling and reuse system. Create proper disposal methods for material cleanup. Add reference counting for shared materials. Implement material cache for common configurations. Set up memory management patterns. Prepare extensible architecture for future shader-based material upgrades.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Implement Object Pooling and Character Management",
+        "description": "Create efficient character pooling system for spawning, managing, and reusing character objects",
+        "details": "Create CharacterPool class with configurable pool sizes (target 1000+ characters). Implement character spawning from far z-plane with random positions. Create character lifecycle management (spawn, update, despawn). Implement efficient object reuse to prevent garbage collection. Add character state management (position, velocity, age). Create spawn rate controls and density management. Implement proper cleanup and memory management.",
+        "testStrategy": "Verify pool efficiently reuses objects without memory leaks, spawning rate maintains target density, characters properly despawn when off-screen, and performance remains stable with 500+ active characters",
+        "priority": "high",
+        "dependencies": [
+          3
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Create CharacterPool Class with Configurable Sizing",
+            "description": "Implement the core CharacterPool class with configurable pool sizes and initialization logic",
+            "dependencies": [],
+            "details": "Create CharacterPool class with constructor accepting pool size parameters. Implement pre-allocation of character objects in pools (active, inactive). Add configuration options for initial pool size, max pool size, and growth strategy. Create pool expansion logic when demand exceeds capacity. Implement pool statistics tracking (active count, total count, expansion events). Add validation for pool size limits and memory constraints.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Implement Character Lifecycle Management",
+            "description": "Create spawn, update, and despawn logic for character objects with proper state transitions",
+            "dependencies": [
+              "4.1"
+            ],
+            "details": "Implement spawn() method that retrieves characters from inactive pool and initializes them at far z-plane positions. Create update() method for character position, velocity, and age management during each frame. Implement despawn() logic that resets character state and returns objects to inactive pool. Add character state validation and transition guards. Create age-based automatic despawning when characters exceed lifespan. Implement proper Three.js object management (add/remove from scene).",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Implement Position and Velocity State Management",
+            "description": "Create efficient state management system for character position, velocity, and movement properties",
+            "dependencies": [
+              "4.2"
+            ],
+            "details": "Design character state object with position (x, y, z), velocity (vx, vy, vz), and age properties. Implement efficient state update methods using object pooling principles. Create position bounds checking and wrapping logic for screen boundaries. Add velocity randomization for natural movement patterns. Implement z-plane movement from far to near with configurable speed ranges. Create state reset methods for character reuse without memory allocation.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Create Spawn Rate and Density Controls",
+            "description": "Implement dynamic spawn rate management and character density controls for optimal visual effect",
+            "dependencies": [
+              "4.3"
+            ],
+            "details": "Create SpawnController class managing spawn timing and frequency. Implement density-based spawn rate adjustment to maintain target character count. Add random spawn positioning across screen width at far z-plane. Create spawn rate configuration (characters per second, burst patterns). Implement density monitoring to prevent overcrowding. Add spawn scheduling with jitter to avoid regular patterns. Create performance-based spawn rate throttling.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Implement Memory Management and Garbage Collection Prevention",
+            "description": "Create robust memory management system to prevent garbage collection and memory leaks",
+            "dependencies": [
+              "4.4"
+            ],
+            "details": "Implement object reuse patterns to eliminate object creation/destruction during runtime. Create proper disposal methods for Three.js geometries, materials, and meshes. Add memory leak detection and prevention for character objects. Implement weak references where appropriate. Create cleanup methods for pool shutdown and resize operations. Add memory usage monitoring and reporting. Implement reference counting for shared resources.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "Add Performance Monitoring for Pool Efficiency",
+            "description": "Implement comprehensive performance monitoring and optimization metrics for the character pool system",
+            "dependencies": [
+              "4.5"
+            ],
+            "details": "Create PerformanceMonitor class tracking pool utilization, spawn/despawn rates, and memory usage. Implement frame time tracking for pool operations. Add pool efficiency metrics (hit rate, expansion frequency, memory overhead). Create performance profiling hooks for spawn/update/despawn operations. Implement automatic performance reporting and warnings for degraded performance. Add configurable performance targets and alerts. Create debug visualization for pool state and performance metrics.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Build Core Movement and Animation Engine",
+        "description": "Implement the z-axis movement system that creates the starfield effect with varying speeds",
+        "details": "Create AnimationLoop class coordinating main render cycle. Implement z-axis movement toward camera with configurable speed ranges. Create multiple speed layers for depth perception (slow background, medium middle, fast foreground). Add optional subtle x/y drift for organic movement. Implement character rotation on multiple axes. Create smooth character despawning when passing camera position. Add performance monitoring and frame rate tracking.",
+        "testStrategy": "Verify characters move smoothly toward camera, speed variation creates depth perception, rotation enhances 3D effect, despawning works correctly, and animation maintains 60fps target",
+        "priority": "high",
+        "dependencies": [
+          4
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Create AnimationLoop Class with Frame Management",
+            "description": "Implement the core animation loop class using requestAnimationFrame for smooth 60fps rendering",
+            "dependencies": [],
+            "details": "Create AnimationLoop class that manages the main render cycle using requestAnimationFrame. Implement start/stop functionality, frame time tracking, and delta time calculations. Add frame rate monitoring and automatic performance adjustment. Include callback system for registering update functions from other systems.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Implement Z-Axis Movement System",
+            "description": "Build the core z-axis movement that creates the starfield effect with configurable speeds",
+            "dependencies": [
+              "5.1"
+            ],
+            "details": "Create z-axis movement system that moves characters toward camera position. Implement configurable speed ranges and movement calculations. Add boundary checking for character despawning when they pass the camera. Create smooth movement interpolation and position updates integrated with the animation loop.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Create Multi-Layer Speed System for Depth Perception",
+            "description": "Implement multiple speed layers (slow background, medium middle, fast foreground) to create depth perception",
+            "dependencies": [
+              "5.2"
+            ],
+            "details": "Design and implement a layered speed system with at least 3 distinct speed tiers. Create automatic layer assignment based on initial z-position or character properties. Implement speed multipliers for each layer to create convincing depth perception. Add smooth transitions between layers if needed.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Add Character Rotation and Optional Drift Effects",
+            "description": "Implement multi-axis character rotation and subtle x/y drift for organic movement",
+            "dependencies": [
+              "5.3"
+            ],
+            "details": "Add character rotation on multiple axes (x, y, z) with configurable rotation speeds. Implement optional subtle x/y drift movement to create more organic, less rigid motion. Create rotation and drift parameters that can be configured per character or globally. Ensure rotation enhances the 3D effect without being distracting.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Implement Performance Monitoring and Optimization",
+            "description": "Add frame rate tracking, performance monitoring, and optimization systems",
+            "dependencies": [
+              "5.4"
+            ],
+            "details": "Implement frame rate tracking and performance monitoring within the animation loop. Create adaptive quality settings that automatically adjust based on performance. Add performance metrics display option. Implement optimization techniques like LOD (level of detail) for distant characters and automatic density adjustment to maintain target frame rate.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Implement Distance-Based Visual Effects",
+        "description": "Add glow effects and brightness variation based on character distance from camera",
+        "details": "Upgrade CharacterMaterial to use ShaderMaterial for custom effects. Implement distance-based brightness calculation in vertex/fragment shaders. Create glow effect using emissive color intensity variation. Add subtle color variation within green spectrum based on distance. Implement basic depth-based opacity for atmosphere effect. Create performance-optimized shader code with minimal uniform updates.",
+        "testStrategy": "Verify brightness increases as characters approach camera, glow effect enhances visual impact, color variations add depth without breaking Matrix aesthetic, and shader performance maintains frame rate",
+        "priority": "medium",
+        "dependencies": [
+          5
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Upgrade CharacterMaterial to ShaderMaterial Architecture",
+            "description": "Replace existing basic materials with custom ShaderMaterial setup for advanced effects",
+            "dependencies": [],
+            "details": "Create new ShaderMaterial class extending or replacing current CharacterMaterial. Set up basic vertex and fragment shader structure. Implement uniform passing system for camera position, time, and other dynamic values. Ensure backward compatibility with existing character rendering pipeline. Test basic rendering functionality before adding effects.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Implement Distance Calculation in Vertex Shaders",
+            "description": "Add vertex shader logic to calculate character distance from camera position",
+            "dependencies": [
+              "6.1"
+            ],
+            "details": "Write GLSL vertex shader code to calculate distance between character position and camera position. Pass distance value to fragment shader via varying. Optimize calculation for performance by using efficient distance formulas. Handle edge cases for very close or very far characters. Ensure smooth distance transitions as characters move through the scene.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Create Brightness Variation in Fragment Shaders",
+            "description": "Implement distance-based brightness modulation in fragment shader",
+            "dependencies": [
+              "6.2"
+            ],
+            "details": "Use distance value from vertex shader to modulate base color brightness in fragment shader. Create smooth brightness curve that increases as characters approach camera. Implement configurable brightness range and falloff parameters. Ensure brightness changes don't break the Matrix green aesthetic. Test brightness variation across different distances and viewing angles.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Implement Glow Effect with Emissive Intensity",
+            "description": "Add emissive glow effects that intensify based on character proximity",
+            "dependencies": [
+              "6.3"
+            ],
+            "details": "Add emissive color properties to shader material for glow effect. Use distance-based intensity calculation to vary emissive strength. Create subtle outer glow using emissive color bleeding. Implement glow intensity curve that creates dramatic effect for close characters. Balance glow effect to enhance rather than overwhelm the visual design.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Add Color Variation Within Green Spectrum",
+            "description": "Implement subtle color shifts across different shades of green based on distance",
+            "dependencies": [
+              "6.4"
+            ],
+            "details": "Create color variation system using HSL color space adjustments within green spectrum. Implement distance-based hue and saturation shifts while maintaining Matrix aesthetic. Add subtle color randomization per character for visual interest. Ensure color variations are subtle enough to maintain cohesive visual style. Test color variations under different lighting conditions.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "Optimize Shader Performance and Uniform Management",
+            "description": "Implement performance optimizations and efficient uniform update system",
+            "dependencies": [
+              "6.5"
+            ],
+            "details": "Optimize shader code for minimal GPU instruction count and efficient uniform usage. Implement uniform batching to reduce draw calls and state changes. Create performance monitoring for shader execution time. Add configurable quality levels for shader complexity. Implement efficient uniform update system that only changes values when necessary. Test performance impact and ensure 60fps target is maintained.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Add Post-Processing Pipeline",
+        "description": "Implement EffectComposer with glow and depth of field post-processing effects",
+        "details": "Set up Three.js EffectComposer with RenderPass as base. Implement UnrealBloomPass for enhanced glow effects around characters. Add basic depth of field using BokehPass to blur distant characters. Create effect intensity controls and enable/disable toggles. Implement efficient render target management. Add performance monitoring for post-processing overhead. Create fallback options for lower-end hardware.",
+        "testStrategy": "Verify post-processing enhances visual quality, glow effects work correctly, depth of field creates proper focus, performance impact is acceptable, and fallbacks work on lower-end devices",
+        "priority": "medium",
+        "dependencies": [
+          6
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Set up EffectComposer with RenderPass Foundation",
+            "description": "Initialize Three.js EffectComposer and configure the base RenderPass for the post-processing pipeline",
+            "dependencies": [],
+            "details": "Create EffectComposer instance with proper render target configuration. Set up RenderPass as the first pass in the pipeline. Configure render target sizes and pixel ratio handling. Implement proper resize handling for the composer. Establish the foundation for additional post-processing passes.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Implement UnrealBloomPass for Glow Effects",
+            "description": "Integrate UnrealBloomPass to create enhanced glow effects around Matrix characters",
+            "dependencies": [
+              "7.1"
+            ],
+            "details": "Add UnrealBloomPass to the effect composer pipeline. Configure bloom parameters including threshold, strength, and radius for optimal Matrix-style glow. Implement bloom intensity controls that can be adjusted dynamically. Ensure bloom effect enhances character visibility without overwhelming the scene.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Add Depth of Field with BokehPass",
+            "description": "Implement depth of field effect using BokehPass to blur distant characters and create focus",
+            "dependencies": [
+              "7.2"
+            ],
+            "details": "Integrate BokehPass for depth of field rendering. Configure focus distance and aperture settings for subtle background blur. Implement depth-based blur calculation that maintains character readability in focus areas. Create smooth transition between focused and blurred regions.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Create Effect Intensity Controls and Toggle System",
+            "description": "Build user controls for adjusting post-processing effect intensities and enabling/disabling effects",
+            "dependencies": [
+              "7.3"
+            ],
+            "details": "Create control interface for bloom intensity, depth of field strength, and effect enable/disable toggles. Implement real-time parameter adjustment without performance hitches. Add presets for different visual quality levels. Create smooth transitions when enabling/disabling effects.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Implement Performance Monitoring and Hardware Fallbacks",
+            "description": "Add performance monitoring for post-processing overhead and create fallback options for lower-end hardware",
+            "dependencies": [
+              "7.4"
+            ],
+            "details": "Implement frame rate monitoring specific to post-processing passes. Create performance-based automatic quality adjustment. Develop fallback rendering pipeline without post-processing for low-end devices. Add GPU capability detection and appropriate effect scaling. Ensure graceful degradation maintains visual appeal while preserving performance.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Create Interactive Configuration Panel",
+        "description": "Build user interface for real-time parameter adjustment and effect controls",
+        "details": "Create HTML/CSS overlay panel with minimal, non-intrusive design. Implement controls for speed adjustment, character density, color themes, and effect intensity. Add real-time parameter binding to effect systems. Create show/hide panel functionality with smooth transitions. Implement preset configurations (classic Matrix, fast mode, etc.). Add responsive design for different screen sizes. Include performance display option.",
+        "testStrategy": "Verify all controls update effects in real-time, panel doesn't interfere with visual experience, responsive design works across devices, and presets provide good starting configurations",
+        "priority": "medium",
+        "dependencies": [
+          7
+        ],
+        "status": "in-progress",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Create HTML/CSS Overlay Panel Structure",
+            "description": "Design and implement the basic HTML structure and CSS styling for the configuration panel overlay",
+            "dependencies": [],
+            "details": "Create HTML overlay panel with minimal, non-intrusive design positioned as fixed overlay. Implement CSS with semi-transparent background, rounded corners, and subtle shadows. Design compact layout that doesn't obstruct the main visual experience. Include proper z-index layering and positioning. Create responsive container structure that adapts to different screen sizes.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Implement Real-time Parameter Binding System",
+            "description": "Create the bridge between DOM controls and Three.js scene parameters for real-time updates",
+            "dependencies": [
+              "8.1"
+            ],
+            "details": "Build parameter binding system that connects UI controls to Three.js scene properties. Implement event listeners for input changes that immediately update effect parameters. Create parameter mapping for speed, character density, color themes, and effect intensity. Ensure smooth real-time updates without performance impact. Implement proper value validation and range constraints.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Build Control Components for Effects and Parameters",
+            "description": "Implement individual control elements for speed, density, themes, and effect intensity",
+            "dependencies": [
+              "8.2"
+            ],
+            "details": "Create slider controls for speed adjustment and character density. Implement color theme selector with predefined Matrix color schemes. Add effect intensity controls for various visual effects. Include performance display toggle option. Design intuitive control labels and value displays. Implement proper input validation and smooth value transitions.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Add Panel Show/Hide with Smooth Transitions",
+            "description": "Implement toggle functionality with smooth animations for panel visibility",
+            "dependencies": [
+              "8.3"
+            ],
+            "details": "Create show/hide toggle mechanism with keyboard shortcut and button trigger. Implement smooth CSS transitions for panel appearance/disappearance. Add fade-in/fade-out animations with proper timing curves. Include slide or scale transitions for polished UX. Ensure panel state persists appropriately and doesn't interfere with main experience.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Implement Preset Configurations and Responsive Design",
+            "description": "Create preset configurations and ensure responsive design across different screen sizes",
+            "dependencies": [
+              "8.4"
+            ],
+            "details": "Implement preset configurations including classic Matrix mode, fast mode, and other themed settings. Create preset selector with one-click application of parameter sets. Ensure responsive design that adapts panel layout for mobile, tablet, and desktop. Implement proper scaling and repositioning for different screen orientations. Add preset management with save/load functionality for custom configurations.",
+            "status": "pending",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "title": "Implement Mouse and Keyboard Interactions",
+        "description": "Add mouse parallax camera movement and keyboard controls for enhanced interactivity",
+        "details": "Implement mouse parallax with subtle camera rotation based on cursor position. Create smooth camera movement interpolation to avoid jarring motion. Add keyboard controls: spacebar for pause/resume, R for reset, F for fullscreen toggle. Implement proper event handling and cleanup. Add touch support for mobile devices with gesture-based camera control. Create configurable sensitivity settings for all interactions.",
+        "testStrategy": "Verify mouse movement creates smooth camera parallax, keyboard shortcuts work reliably, touch controls function on mobile devices, and interactions enhance rather than distract from the visual experience",
+        "priority": "medium",
+        "dependencies": [
+          8
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement Mouse Parallax Camera Movement",
+            "description": "Create smooth mouse-based camera rotation with interpolation to avoid jarring motion",
+            "dependencies": [],
+            "details": "Implement mouse event listeners to track cursor position relative to viewport center. Calculate camera rotation angles based on mouse position with configurable sensitivity. Create smooth interpolation system using lerp or easing functions to prevent sudden camera movements. Add boundaries to limit maximum rotation angles. Implement proper coordinate system conversion from screen space to camera rotation values.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Create Keyboard Control System",
+            "description": "Implement keyboard shortcuts for pause/resume, reset, and fullscreen functionality",
+            "dependencies": [
+              "9.1"
+            ],
+            "details": "Add keydown event listeners for spacebar (pause/resume), R key (reset camera), and F key (fullscreen toggle). Implement state management for pause functionality that affects character animation and spawning. Create camera reset function that smoothly returns to default position and rotation. Implement fullscreen API integration with proper browser compatibility handling. Add visual feedback for keyboard actions.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Implement Touch Gesture Support for Mobile",
+            "description": "Add touch-based camera controls with gesture recognition for mobile devices",
+            "dependencies": [
+              "9.2"
+            ],
+            "details": "Implement touch event listeners for touchstart, touchmove, and touchend events. Create gesture recognition for single-finger drag to control camera rotation similar to mouse parallax. Add pinch-to-zoom gesture support for camera distance control. Implement touch-specific sensitivity settings optimized for finger input. Add proper touch event prevention to avoid page scrolling conflicts. Create fallback touch controls for devices without gesture support.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Configure Event Handling and Sensitivity Settings",
+            "description": "Implement proper event cleanup, cross-platform compatibility, and configurable interaction sensitivity",
+            "dependencies": [
+              "9.3"
+            ],
+            "details": "Create centralized event manager for adding and removing all input listeners. Implement proper cleanup methods to prevent memory leaks when destroying the scene. Add configurable sensitivity settings for mouse, keyboard, and touch inputs. Create input validation and sanitization to handle edge cases. Implement device detection to automatically adjust default sensitivity values. Add option to disable specific input methods. Create configuration persistence using localStorage or configuration object.",
+            "status": "pending",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "title": "Optimize Performance and Add Advanced Features",
+        "description": "Implement LOD system, performance monitoring, and final polish features",
+        "details": "Implement Level of Detail (LOD) system reducing character complexity at distance. Add frustum culling to avoid rendering off-screen characters. Create instanced mesh rendering for identical character geometries. Implement automatic quality adjustment based on frame rate monitoring. Add motion blur for fast-moving characters using velocity-based trail effects. Create performance presets (low, medium, high, ultra). Implement proper error handling and graceful degradation.",
+        "testStrategy": "Verify LOD system maintains visual quality while improving performance, automatic quality adjustment works smoothly, motion blur enhances fast character movement, and the system gracefully handles various hardware capabilities while maintaining target 60fps",
+        "priority": "medium",
+        "dependencies": [
+          9
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement Level of Detail (LOD) System",
+            "description": "Create LOD system that reduces character mesh complexity based on distance from camera",
+            "dependencies": [],
+            "details": "Implement distance-based LOD switching with multiple mesh complexity levels. Create LOD manager that calculates camera distance and switches between high, medium, and low polygon versions of character meshes. Optimize transition smoothness to avoid visual popping. Target 3-4 LOD levels with automatic switching thresholds.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Add Frustum Culling for Off-Screen Characters",
+            "description": "Implement frustum culling to avoid rendering characters outside camera view",
+            "dependencies": [],
+            "details": "Create frustum culling system that checks character positions against camera frustum boundaries. Implement efficient bounding sphere/box tests for quick visibility determination. Add margin buffers to handle characters entering/leaving view smoothly. Integrate with existing character pool system for optimal performance.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Create Instanced Mesh Rendering System",
+            "description": "Implement instanced rendering for identical character geometries to reduce draw calls",
+            "dependencies": [
+              "10.1"
+            ],
+            "details": "Convert character rendering to use Three.js InstancedMesh for identical geometries. Create instance matrix management for position, rotation, and scale transformations. Implement efficient instance data updates and culling integration. Optimize material sharing across instances while maintaining individual character properties.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Build Automatic Quality Adjustment System",
+            "description": "Implement frame rate monitoring with automatic quality scaling to maintain 60fps",
+            "dependencies": [
+              "10.1",
+              "10.2",
+              "10.3"
+            ],
+            "details": "Create performance monitor that tracks frame rate and frame time consistency. Implement automatic quality scaling that adjusts LOD distances, character count, and effect intensity based on performance. Add hysteresis to prevent quality oscillation. Create smooth transitions between quality levels.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Implement Motion Blur with Velocity-Based Trails",
+            "description": "Add motion blur effects for fast-moving characters using velocity-based trail rendering",
+            "dependencies": [],
+            "details": "Create velocity tracking for character movement and calculate motion blur intensity. Implement trail effect using velocity vectors and character speed. Add configurable blur length and opacity based on movement speed. Optimize trail rendering to maintain performance with minimal draw call overhead.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "Create Performance Preset System",
+            "description": "Implement configurable performance presets (low, medium, high, ultra) for different hardware capabilities",
+            "dependencies": [
+              "10.4"
+            ],
+            "details": "Define performance preset configurations with character counts, LOD distances, effect intensities, and quality settings. Create preset switching system with smooth transitions. Implement automatic hardware detection and preset recommendation. Add user interface for manual preset selection and custom configuration.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 7,
+            "title": "Implement Error Handling and Graceful Degradation",
+            "description": "Add comprehensive error handling and fallback systems for robust performance across all hardware",
+            "dependencies": [
+              "10.4",
+              "10.6"
+            ],
+            "details": "Create error handling for WebGL context loss, insufficient memory, and performance bottlenecks. Implement graceful degradation that automatically reduces quality when errors occur. Add fallback rendering modes for older hardware. Create error reporting and recovery systems to maintain application stability.",
+            "status": "pending",
+            "testStrategy": ""
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "created": "2025-08-13T23:08:26.268Z",
+      "updated": "2025-08-14T13:29:40.436Z",
+      "description": "Tasks for master context"
+    }
+  }
+}
