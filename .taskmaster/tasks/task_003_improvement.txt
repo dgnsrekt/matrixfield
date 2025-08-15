@@ -1,0 +1,31 @@
+# Task ID: 3
+# Title: Add Distance-Based Character Scaling System
+# Status: done
+# Dependencies: 2
+# Priority: high
+# Description: Implement perspective scaling where characters scale from 0.1x to 2.0x size based on their z-position distance from camera
+# Details:
+Implement scaling formula: characterSize = baseSize * (1 + (zPosition + 100) / 110 * 1.9) where characters at z=-100 are 0.1x size and characters at z=10 are 2.0x size. Apply scaling to all characters in streams based on their current z-position. Ensure smooth scaling transitions as streams move forward. Characters should start as barely visible dots, become recognizable symbols in middle distance, and appear large when close. Update rendering pipeline to handle variable character sizes efficiently.
+
+# Test Strategy:
+Verify characters start as small dots at far distance. Confirm smooth scaling transitions during movement. Test characters reach 2x size near camera. Validate scaling formula produces expected size ratios at key z-positions.
+
+# Subtasks:
+## 1. Implement scaling formula calculation [done]
+### Dependencies: None
+### Description: Create the mathematical scaling formula: baseSize * (1 + (zPosition + 100) / 110 * 1.9) to calculate character sizes based on z-position
+### Details:
+Implement the scaling formula that maps z-positions from -100 to 10 to scale multipliers from 0.1x to 2.0x. Create a utility function that takes z-position and base size as inputs and returns the calculated character size. Ensure the formula produces smooth scaling transitions and handles edge cases properly.
+
+## 2. Apply scaling to all stream characters based on z-position [done]
+### Dependencies: 3.1
+### Description: Integrate the scaling formula with the stream character system to dynamically scale characters based on their current z-position
+### Details:
+Update the stream rendering system to apply the scaling formula to each character based on its current z-position. Ensure characters start as barely visible dots at z=-100, become recognizable symbols in middle distance, and appear large when close at z=10. Implement smooth scaling transitions as streams move forward through the z-space.
+
+## 3. Update rendering pipeline for variable character sizes [done]
+### Dependencies: 3.2
+### Description: Optimize the rendering system to efficiently handle characters with dynamically changing sizes
+### Details:
+Modify the Three.js rendering pipeline to efficiently handle variable character sizes. Update geometry, materials, and rendering loops to accommodate dynamic scaling without performance degradation. Ensure proper depth sorting and optimize for smooth frame rates with hundreds of dynamically scaled characters. Test rendering performance with full-scale stream system.
+

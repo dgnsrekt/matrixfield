@@ -1,0 +1,31 @@
+# Task ID: 7
+# Title: Integrate Mouse Parallax with Stream System
+# Status: done
+# Dependencies: 6
+# Priority: medium
+# Description: Update existing mouse parallax system to work smoothly with the new stream-based rain effect without disrupting core motion
+# Details:
+Modify existing mouse parallax to apply subtle camera angle shifts that affect stream rendering without disrupting the forward z-axis movement. Mouse movement should create gentle x/y offset to stream positions, giving impression of looking around the 3D space. Keep parallax effect subtle (max 10% position offset) to maintain the core rain experience. Ensure mouse interactions feel responsive while preserving the immersive starfield motion. Update camera matrix calculations to blend parallax with stream perspective.
+
+# Test Strategy:
+Verify mouse movement creates subtle viewing angle changes. Confirm parallax doesn't disrupt core stream movement patterns. Test parallax feels natural and responsive. Validate camera calculations maintain proper perspective with both effects active.
+
+# Subtasks:
+## 1. Modify InputManager mouse parallax for camera angle shifts [done]
+### Dependencies: None
+### Description: Update existing InputManager mouse parallax system to apply subtle camera angle shifts instead of direct position offsets
+### Details:
+Modify the existing mouse tracking in InputManager to calculate camera angle shifts based on mouse position. Convert mouse coordinates to subtle rotation angles (max 5 degrees) for x and y axes. Update the parallax calculation to work with camera orientation rather than direct position manipulation. Ensure mouse sensitivity is appropriate for smooth camera movement without being too twitchy or unresponsive.
+
+## 2. Apply gentle x/y offset to stream positions with 10% max offset [done]
+### Dependencies: 7.1
+### Description: Implement stream position offsetting based on camera parallax angles with maximum 10% displacement
+### Details:
+Calculate x/y position offsets for all character streams based on the camera parallax angles from mouse input. Apply gentle offset multiplier (max 10% of screen dimensions) to stream positions to create the illusion of looking around the 3D space. Ensure offsets are smooth and don't cause jarring movements. Maintain the forward z-axis movement while adding the subtle x/y displacement. Test that the effect feels natural and doesn't disrupt the core rain motion.
+
+## 3. Update camera matrix calculations to blend parallax with stream perspective [done]
+### Dependencies: 7.2
+### Description: Integrate parallax camera movements with existing stream perspective calculations for seamless blending
+### Details:
+Update the camera transformation matrix to combine the mouse parallax angles with the existing perspective projection for stream rendering. Ensure the parallax effect works harmoniously with the forward z-axis movement and distance-based scaling systems. Implement smooth blending between camera angle changes and maintain proper perspective calculations. Validate that the combined camera matrix produces the expected visual result of looking around the 3D rain environment while preserving core motion patterns.
+

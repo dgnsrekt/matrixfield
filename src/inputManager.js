@@ -26,9 +26,9 @@ export class InputManager {
             mouse: {
                 enabled: true,
                 sensitivity: 0.5,
-                maxRotationX: Math.PI / 6, // 30 degrees
-                maxRotationY: Math.PI / 8, // 22.5 degrees
-                smoothingFactor: 0.05,
+                maxRotationX: Math.PI / 36, // 5 degrees (reduced for stream parallax)
+                maxRotationY: Math.PI / 36, // 5 degrees (reduced for stream parallax)
+                smoothingFactor: 0.08, // Slightly faster response for stream integration
                 invertX: false,
                 invertY: false
             },
@@ -376,6 +376,82 @@ export class InputManager {
             current: this.currentRotation.clone(),
             target: this.targetRotation.clone(),
             original: this.cameraOriginalRotation.clone()
+        };
+    }
+    
+    /**
+     * Get parallax angles for stream positioning (Task 7 integration)
+     * Returns normalized angles in radians for stream offset calculations
+     */
+    getParallaxAngles() {
+        return {
+            x: this.currentRotation.x, // Vertical angle (pitch)
+            y: this.currentRotation.y, // Horizontal angle (yaw)
+            normalizedX: this.currentRotation.x / this.config.mouse.maxRotationX, // -1 to 1
+            normalizedY: this.currentRotation.y / this.config.mouse.maxRotationY  // -1 to 1
+        };
+    }
+    
+    /**
+     * Get stream offset multipliers based on parallax angles (Task 7 integration)
+     * Returns position offset factors for applying to stream positions
+     * Maximum offset is 10% as specified in task requirements
+     */
+    getStreamOffsetMultipliers() {
+        const maxOffset = 0.1; // 10% maximum offset as per task requirements
+        const parallax = this.getParallaxAngles();
+        
+        return {
+            x: parallax.normalizedY * maxOffset, // Horizontal mouse movement affects x position
+            y: parallax.normalizedX * maxOffset, // Vertical mouse movement affects y position
+            maxOffset: maxOffset
+        };
+    }
+    
+    /**
+     * Get camera matrix validation info for debugging (Task 7 integration)
+     * Validates that camera transformations are working properly with stream parallax
+     */
+    getCameraMatrixInfo() {
+        if (!this.camera) {
+            return { error: 'Camera not available' };
+        }
+        
+        // Update matrices to ensure they're current
+        this.camera.updateMatrix();
+        this.camera.updateMatrixWorld();
+        this.camera.updateProjectionMatrix();
+        
+        return {
+            position: {
+                x: this.camera.position.x,
+                y: this.camera.position.y, 
+                z: this.camera.position.z
+            },
+            rotation: {
+                x: this.camera.rotation.x,
+                y: this.camera.rotation.y,
+                z: this.camera.rotation.z
+            },
+            quaternion: {
+                x: this.camera.quaternion.x,
+                y: this.camera.quaternion.y,
+                z: this.camera.quaternion.z,
+                w: this.camera.quaternion.w
+            },
+            fov: this.camera.fov,
+            aspect: this.camera.aspect,
+            near: this.camera.near,
+            far: this.camera.far,
+            matrixWorldNeedsUpdate: this.camera.matrixWorldNeedsUpdate,
+            parallaxIntegration: {
+                enabled: this.config.mouse.enabled,
+                maxRotationX: this.config.mouse.maxRotationX,
+                maxRotationY: this.config.mouse.maxRotationY,
+                currentRotationX: this.currentRotation.x,
+                currentRotationY: this.currentRotation.y,
+                smoothingFactor: this.config.mouse.smoothingFactor
+            }
         };
     }
     

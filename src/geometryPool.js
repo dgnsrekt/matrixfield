@@ -74,7 +74,7 @@ export class GeometryPool {
                 
                 for (let i = 0; i < preloadLimit; i++) {
                     const character = characters[i];
-                    await this.createTemplate(character, category);
+                    this.createTemplate(character, category);
                     preloadCount++;
                 }
             }
@@ -86,7 +86,7 @@ export class GeometryPool {
         }
     }
 
-    async createTemplate(character, category = 'matrix') {
+    createTemplate(character, category = 'matrix') {
         try {
             const pool = this.templatePools.get(category);
             if (!pool) {
@@ -193,10 +193,15 @@ export class GeometryPool {
 
             // Create new template and return geometry
             stats.misses++;
-            const template = this.createTemplate(character, category);
             
-            if (template) {
-                return template.geometry.clone();
+            try {
+                const template = this.createTemplate(character, category);
+                
+                if (template && template.geometry) {
+                    return template.geometry.clone();
+                }
+            } catch (templateError) {
+                console.warn(`Template creation failed for character "${character}":`, templateError);
             }
 
             return this.createFallbackGeometry(character, config);
@@ -458,5 +463,52 @@ export class GeometryPool {
         } catch (error) {
             console.error('GeometryPool disposal failed:', error);
         }
+    }
+
+    /**
+     * Validate if a character can be rendered by testing geometry creation
+     * @param {string} character - Character to validate
+     * @returns {boolean} - True if character can be rendered, false otherwise
+     */
+    validateCharacter(character) {
+        try {
+            // Try to create geometry for this character
+            const geometry = this.characterGeometry.createGeometry(character);
+            
+            // If geometry creation succeeded, dispose it and return true
+            if (geometry) {
+                geometry.dispose();
+                return true;
+            }
+            
+            // Geometry creation failed
+            return false;
+        } catch (error) {
+            // Any error during geometry creation means character is not renderable
+            return false;
+        }
+    }
+
+    /**
+     * Validate multiple characters and return results
+     * @param {string[]} characters - Array of characters to validate
+     * @returns {Object} - Object with valid and invalid character arrays
+     */
+    validateCharacters(characters) {
+        const results = {
+            valid: [],
+            invalid: [],
+            total: characters.length
+        };
+
+        for (const character of characters) {
+            if (this.validateCharacter(character)) {
+                results.valid.push(character);
+            } else {
+                results.invalid.push(character);
+            }
+        }
+
+        return results;
     }
 }

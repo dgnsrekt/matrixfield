@@ -7,10 +7,13 @@ export class FontLoadingSystem {
         this.loadedFonts = new Map();
         this.loadingPromises = new Map();
         this.fontPaths = {
-            // Default fallback font (usually available)
-            default: 'https://threejs.org/examples/fonts/helvetiker_regular.typeface.json',
-            // Backup fonts
-            roboto: 'https://threejs.org/examples/fonts/droid/droid_sans_regular.typeface.json',
+            // Use public fonts directory (copied from Three.js)
+            default: '/fonts/helvetiker_regular.typeface.json',
+            // Backup fonts with fallback paths
+            roboto: '/fonts/droid_sans_regular.typeface.json',
+            // Fallback URLs if local fonts fail
+            fallback_default: 'https://threejs.org/examples/fonts/helvetiker_regular.typeface.json',
+            fallback_roboto: 'https://threejs.org/examples/fonts/droid/droid_sans_regular.typeface.json',
             // We'll create a simple Matrix-style font configuration
             matrix: null // Will be generated programmatically
         };
@@ -41,11 +44,12 @@ export class FontLoadingSystem {
         try {
             console.log('Initializing font loading system...');
             
-            // Load default font first
-            this.defaultFont = await this.loadFont('default');
+            // Try to load default font with fallback mechanism
+            this.defaultFont = await this.loadFontWithFallback('default');
             
             if (!this.defaultFont) {
-                throw new Error('Failed to load default font');
+                console.warn('Failed to load any external fonts, creating programmatic fallback');
+                this.defaultFont = this.createFallbackFont();
             }
             
             this.validateFont(this.defaultFont);
@@ -57,7 +61,16 @@ export class FontLoadingSystem {
             return true;
         } catch (error) {
             console.error('Failed to initialize font loading system:', error);
-            return false;
+            // Create emergency fallback
+            try {
+                this.defaultFont = this.createFallbackFont();
+                this.initialized = true;
+                console.log('Font loading system initialized with emergency fallback');
+                return true;
+            } catch (fallbackError) {
+                console.error('Emergency fallback failed:', fallbackError);
+                return false;
+            }
         }
     }
 
@@ -92,17 +105,95 @@ export class FontLoadingSystem {
         return loadingPromise;
     }
 
+    async loadFontWithFallback(fontKey) {
+        try {
+            // Try primary path first
+            return await this.loadFont(fontKey);
+        } catch (error) {
+            console.warn(`Primary font loading failed for ${fontKey}, trying fallback:`, error.message);
+            
+            // Try fallback path
+            const fallbackKey = `fallback_${fontKey}`;
+            if (this.fontPaths[fallbackKey]) {
+                try {
+                    return await this.loadFont(fallbackKey);
+                } catch (fallbackError) {
+                    console.warn(`Fallback font loading failed for ${fontKey}:`, fallbackError.message);
+                }
+            }
+            
+            return null;
+        }
+    }
+
     loadFontFromPath(fontPath) {
         return new Promise((resolve, reject) => {
+            const timeout = setTimeout(() => {
+                reject(new Error(`Font loading timeout: ${fontPath}`));
+            }, 5000); // 5 second timeout
+
             this.loader.load(
                 fontPath,
-                (font) => resolve(font),
-                (progress) => {
-                    console.log(`Font loading progress: ${(progress.loaded / progress.total * 100).toFixed(1)}%`);
+                (font) => {
+                    clearTimeout(timeout);
+                    resolve(font);
                 },
-                (error) => reject(error)
+                (progress) => {
+                    if (progress.total > 0) {
+                        console.log(`Font loading progress: ${(progress.loaded / progress.total * 100).toFixed(1)}%`);
+                    }
+                },
+                (error) => {
+                    clearTimeout(timeout);
+                    reject(error);
+                }
             );
         });
+    }
+
+    createFallbackFont() {
+        console.log('Creating programmatic fallback font...');
+        
+        // Create a minimal font object that can render basic characters
+        const fallbackFont = {
+            data: {
+                familyName: 'FallbackFont',
+                boundingBox: { xMin: 0, yMin: 0, xMax: 1000, yMax: 1000 },
+                underlineThickness: 50,
+                glyphs: {}
+            }
+        };
+
+        // Create basic glyph shapes for common characters
+        const basicCharacters = [
+            'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
+            'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
+            'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
+            'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
+            '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
+            '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '+', '=',
+            // Add basic katakana characters
+            'ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'キ', 'ク', 'ケ', 'コ',
+            'サ', 'シ', 'ス', 'セ', 'ソ', 'タ', 'チ', 'ツ', 'テ', 'ト',
+            'ナ', 'ニ', 'ヌ', 'ネ', 'ノ', 'ハ', 'ヒ', 'フ', 'ヘ', 'ホ',
+            'マ', 'ミ', 'ム', 'メ', 'モ', 'ヤ', 'ユ', 'ヨ', 'ラ', 'リ',
+            'ル', 'レ', 'ロ', 'ワ', 'ヲ', 'ン'
+        ];
+
+        // Create simple rectangular glyphs for each character
+        for (const char of basicCharacters) {
+            fallbackFont.data.glyphs[char] = {
+                ha: 600, // horizontal advance
+                x_min: 50,
+                x_max: 550,
+                y_min: 0,
+                y_max: 700,
+                o: 'M 50 0 L 550 0 L 550 700 L 50 700 Z' // Simple rectangle outline
+            };
+        }
+
+        console.log(`Created fallback font with ${basicCharacters.length} character glyphs`);
+        return fallbackFont;
     }
 
     validateFont(font) {
@@ -110,15 +201,29 @@ export class FontLoadingSystem {
             throw new Error('Invalid font object');
         }
 
+        if (!font.data.glyphs || typeof font.data.glyphs !== 'object') {
+            throw new Error('Font missing glyph data');
+        }
+
         // Test basic character support
         const testChars = ['A', '0', '!'];
+        let missingChars = 0;
+        
         for (const char of testChars) {
             if (!font.data.glyphs[char]) {
                 console.warn(`Font missing basic character: ${char}`);
+                missingChars++;
             }
         }
 
-        console.log('Font validation completed');
+        const totalGlyphs = Object.keys(font.data.glyphs).length;
+        const fontName = font.data.familyName || 'Unknown';
+        
+        console.log(`Font validation completed: ${fontName} with ${totalGlyphs} glyphs, ${missingChars} missing test characters`);
+        
+        if (totalGlyphs === 0) {
+            throw new Error('Font has no usable glyphs');
+        }
     }
 
     getFont(fontKey = 'default') {

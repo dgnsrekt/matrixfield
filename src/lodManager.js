@@ -115,7 +115,7 @@ export class LODManager {
             size: lodLevel.size,
             curveSegments: lodLevel.curveSegments,
             bevelEnabled: lodLevel.bevelEnabled,
-            height: 0.2 * lodLevel.detail,
+            depth: 0.2 * lodLevel.detail,
             bevelThickness: lodLevel.bevelEnabled ? 0.02 * lodLevel.detail : 0,
             bevelSize: lodLevel.bevelEnabled ? 0.01 * lodLevel.detail : 0
         };

@@ -1,0 +1,37 @@
+# Task ID: 5
+# Title: Enhance Character Rendering with Alpha Blending and Depth Effects
+# Status: done
+# Dependencies: 4
+# Priority: medium
+# Description: Add smooth alpha transitions and visual effects for characters based on distance to improve the 3D depth illusion
+# Details:
+Implement alpha blending where characters fade in from transparent at far distances to fully opaque in middle distance. Add distance-based alpha calculation: alpha = Math.min(1.0, (zPosition + 100) / 60) so characters at z=-100 are invisible, becoming fully visible by z=-40. Add subtle glow effects for near characters to enhance the digital aesthetic. Implement smooth color transitions and ensure proper depth sorting for transparent characters. This enhances the visual appeal of the 3D rain effect.
+
+# Test Strategy:
+Verify characters fade in smoothly from transparent to opaque. Confirm glow effects appear on near characters. Test alpha blending doesn't cause performance issues. Validate depth sorting works correctly with transparent characters.
+
+# Subtasks:
+## 1. Implement distance-based alpha calculation formula [done]
+### Dependencies: None
+### Description: Add alpha calculation using Math.min(1.0, (zPosition + 100) / 60) for smooth transparency transitions
+### Details:
+Implement the alpha calculation formula where characters at z=-100 are invisible (alpha=0) and become fully visible (alpha=1) by z=-40. Update the character rendering pipeline to apply this alpha value to each character based on its current z-position. Ensure the calculation is performed efficiently in the rendering loop.
+
+## 2. Add subtle glow effects for near characters [done]
+### Dependencies: 5.1
+### Description: Implement glow rendering effects for characters that are close to the camera to enhance digital aesthetic
+### Details:
+Create glow effects for characters with high alpha values (close to camera). Implement shader-based glow or post-processing bloom effect. The glow should be subtle and enhance the digital Matrix aesthetic without overwhelming the character visibility. Apply glow intensity based on proximity to camera.
+
+## 3. Implement smooth color transitions [done]
+### Dependencies: 5.1
+### Description: Add smooth color interpolation based on distance and alpha values for enhanced visual appeal
+### Details:
+Implement color transitions that work in conjunction with alpha blending. Characters should have smooth color shifts as they move through different z-positions. Integrate with existing MaterialManager system to maintain consistent color schemes while adding distance-based variations.
+
+## 4. Ensure proper depth sorting for transparent characters [done]
+### Dependencies: 5.1, 5.2, 5.3
+### Description: Implement depth sorting system to handle transparent character rendering correctly
+### Details:
+Implement proper depth sorting for transparent characters to prevent rendering artifacts. Sort characters back-to-front for correct alpha blending. Optimize the sorting algorithm to maintain performance with up to 400 characters. Ensure integration with existing rendering pipeline without performance degradation.
+

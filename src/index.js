@@ -2,6 +2,7 @@ import { SceneManager } from './sceneManager.js';
 import { CharacterSystem } from './characterSystem.js';
 import { MaterialManager } from './materialManager.js';
 import { MatrixRainSystem } from './matrixRainSystem.js';
+import { StreamManager } from './streamManager.js';
 import { ConfigurationPanel } from './configurationPanel.js';
 import { InputManager } from './inputManager.js';
 import { LODManager } from './lodManager.js';
@@ -11,6 +12,8 @@ import { QualityManager } from './qualityManager.js';
 import { MotionBlurManager } from './motionBlurManager.js';
 import { PerformancePresets } from './performancePresets.js';
 import { ErrorHandler } from './errorHandler.js';
+import { PerformanceMonitor } from './performanceMonitor.js';
+import { GTX1060Optimizer } from './gtx1060Optimizer.js';
 import * as THREE from 'three';
 
 class MatrixField {
@@ -19,6 +22,7 @@ class MatrixField {
         this.characterSystem = null;
         this.materialManager = null;
         this.matrixRainSystem = null;
+        this.streamManager = null;
         this.configurationPanel = null;
         this.inputManager = null;
         this.lodManager = null;
@@ -28,8 +32,9 @@ class MatrixField {
         this.motionBlurManager = null;
         this.performancePresets = null;
         this.errorHandler = null;
+        this.performanceMonitor = null;
+        this.gtx1060Optimizer = null;
         this.testCube = null;
-        this.testCharacters = [];
         
         // Animation configuration that can be controlled by the panel
         this.animationConfig = {
@@ -78,6 +83,17 @@ class MatrixField {
                 console.warn('Matrix rain system failed to initialize');
             }
 
+            // Initialize StreamManager for new stream-based system
+            this.streamManager = new StreamManager(this.characterSystem, this.materialManager, {
+                maxStreams: 25,
+                charactersPerStream: { min: 8, max: 12 }
+            });
+            
+            const streamSuccess = await this.streamManager.initialize();
+            if (!streamSuccess) {
+                console.warn('StreamManager failed to initialize');
+            }
+
             this.createTestContent();
             this.setupPerformanceMonitoring();
             
@@ -103,6 +119,22 @@ class MatrixField {
             
             this.frustumCuller = new FrustumCuller(this.sceneManager.getCamera());
             console.log('Frustum Culler initialized');
+            
+            // Connect frustum culler to StreamManager for stream-level culling
+            if (this.streamManager) {
+                this.streamManager.setFrustumCuller(this.frustumCuller);
+                this.streamManager.setLODManager(this.lodManager);
+                // Connect InputManager for mouse parallax integration (Task 7 integration)
+                this.streamManager.setInputManager(this.inputManager);
+            }
+            
+            // Configure frustum culling for testing - make it more aggressive to see the effect
+            this.frustumCuller.updateConfig({
+                enabled: true,
+                margin: 1.0, // Smaller margin for more aggressive culling
+                updateFrequency: 5, // Update more frequently for testing
+                sphereCulling: true
+            });
             
             this.instancedRenderer = new InstancedRenderer(500); // Max 500 instances
             console.log('Instanced Renderer initialized');
@@ -158,6 +190,47 @@ class MatrixField {
                 console.warn('Failed to apply recommended preset, using defaults');
             }
             
+            // Initialize Performance Monitor (Task 6.4)
+            this.performanceMonitor = new PerformanceMonitor({
+                targetFPS: 60,
+                minAcceptableFPS: 45,
+                criticalFPS: 30,
+                maxStreams: 40,      // Task 6.4 requirement
+                maxCharacters: 400,  // Task 6.4 requirement
+                enableWarnings: true
+            });
+            
+            // Connect all systems to performance monitor
+            this.performanceMonitor.setRenderer(this.sceneManager.getRenderer());
+            this.performanceMonitor.setStreamManager(this.streamManager);
+            this.performanceMonitor.setQualityManager(this.qualityManager);
+            this.performanceMonitor.setLODManager(this.lodManager);
+            this.performanceMonitor.setSceneManager(this.sceneManager);
+            
+            // Start performance monitoring
+            this.performanceMonitor.start();
+            console.log('Performance Monitor initialized and started');
+            
+            // Initialize GTX 1060 Optimizer (Task 6.5)
+            this.gtx1060Optimizer = new GTX1060Optimizer({
+                performanceMonitor: this.performanceMonitor,
+                streamManager: this.streamManager,
+                lodManager: this.lodManager,
+                frustumCuller: this.frustumCuller,
+                sceneManager: this.sceneManager,
+                qualityManager: this.qualityManager,
+                instancedRenderer: this.instancedRenderer,
+                motionBlurManager: this.motionBlurManager
+            });
+            
+            // Apply GTX 1060 optimizations automatically
+            const gtx1060Success = this.gtx1060Optimizer.applyGTX1060Configuration();
+            if (gtx1060Success) {
+                console.log('GTX 1060 optimizations applied successfully');
+            } else {
+                console.warn('GTX 1060 optimizations failed to apply');
+            }
+            
             // Make this instance globally available for error recovery
             window.matrixField = this;
             
@@ -192,7 +265,74 @@ class MatrixField {
                     getStats: () => this.sceneManager.getPostProcessingManager()?.getStats(),
                     getConfig: () => this.sceneManager.getPostProcessingConfig()
                 };
+                
+                // Expose frustum culling controls for testing and debugging
+                window.frustumCulling = {
+                    setEnabled: (enabled) => this.frustumCuller?.setEnabled(enabled),
+                    setMargin: (margin) => this.frustumCuller?.setMargin(margin),
+                    getStats: () => this.frustumCuller?.getStats(),
+                    getDebugInfo: () => this.frustumCuller?.getDebugInfo(),
+                    setDebugMode: (enabled) => this.frustumCuller?.setDebugMode(enabled),
+                    getStreamStats: () => this.streamManager?.getStats().frustumCulling
+                };
+                
+                // Expose LOD system controls for testing and debugging
+                window.lodSystem = {
+                    setEnabled: (enabled) => this.lodManager?.setEnabled(enabled),
+                    getStats: () => this.lodManager?.getStats(),
+                    getLODDistribution: () => this.lodManager?.getLODDistribution(),
+                    getStreamLODStats: () => this.streamManager?.getStats().lod,
+                    updateConfig: (config) => this.lodManager?.updateConfig(config),
+                    clearCaches: () => this.lodManager?.clearCaches()
+                };
+                
+                // Expose Performance Monitor controls for testing and debugging (Task 6.4)
+                window.performanceMonitor = {
+                    getStats: () => this.performanceMonitor?.getStats(),
+                    getSummary: () => this.performanceMonitor?.getPerformanceSummary(),
+                    setDebugDisplay: (enabled) => this.performanceMonitor?.setDebugDisplay(enabled),
+                    reset: () => this.performanceMonitor?.reset(),
+                    checkLimits: () => ({
+                        streams: this.streamManager?.getStats().streamCount,
+                        maxStreams: this.performanceMonitor?.config.maxStreams,
+                        characters: this.streamManager?.getStats().totalCharacters,
+                        maxCharacters: this.performanceMonitor?.config.maxCharacters
+                    }),
+                    enforceEmergency: () => this.performanceMonitor?.enterEmergencyMode(),
+                    triggerAdjustment: () => this.performanceMonitor?.triggerPerformanceAdjustment('manual_test')
+                };
+                
+                // Expose GTX 1060 Optimizer controls for testing and debugging (Task 6.5)
+                window.gtx1060Optimizer = {
+                    getStats: () => this.gtx1060Optimizer?.getStats(),
+                    getSummary: () => this.gtx1060Optimizer?.getPerformanceSummary(),
+                    applyConfiguration: () => this.gtx1060Optimizer?.applyGTX1060Configuration(),
+                    reset: () => this.gtx1060Optimizer?.reset(),
+                    checkPerformance: () => this.gtx1060Optimizer?.checkPerformance(),
+                    checkMemory: () => this.gtx1060Optimizer?.checkMemoryPressure(),
+                    getHardwareProfile: () => this.gtx1060Optimizer?.hardwareProfile,
+                    forceAdaptiveQuality: (level) => this.gtx1060Optimizer?.applyAdaptiveQuality(level || 'poor'),
+                    restoreQuality: () => this.gtx1060Optimizer?.restoreQuality()
+                };
+                
+                // Expose Mouse Parallax controls for testing and debugging (Task 7 integration)
+                window.mouseParallax = {
+                    getParallaxAngles: () => this.inputManager?.getParallaxAngles(),
+                    getOffsetMultipliers: () => this.inputManager?.getStreamOffsetMultipliers(),
+                    getCameraMatrix: () => this.inputManager?.getCameraMatrixInfo(),
+                    getMousePosition: () => this.inputManager?.getMousePosition(),
+                    setCameraSensitivity: (sensitivity) => this.inputManager?.setMouseSensitivity(sensitivity),
+                    resetCamera: () => this.inputManager?.resetCamera(),
+                    setEnabled: (enabled) => this.inputManager?.setMouseEnabled(enabled),
+                    getConfig: () => this.inputManager?.getConfig()
+                };
+                
                 console.log('Post-processing controls available at window.postProcessing');
+                console.log('Frustum culling controls available at window.frustumCulling');
+                console.log('LOD system controls available at window.lodSystem');
+                console.log('Performance Monitor controls available at window.performanceMonitor');
+                console.log('GTX 1060 Optimizer controls available at window.gtx1060Optimizer');
+                console.log('Mouse Parallax controls available at window.mouseParallax');
             }
             
         } catch (error) {
@@ -384,11 +524,21 @@ class MatrixField {
         this.testCube.position.set(0, 0, 0);
         scene.add(this.testCube);
 
-        // Add some test characters if character system is available
-        this.createTestCharacters(scene);
+        // Test characters disabled - will be replaced by StreamManager system
+        this.createTestStreams(scene);
 
         this.sceneManager.addUpdateCallback((deltaTime) => {
             try {
+                // Update Performance Monitor FPS tracking (Task 6.4)
+                if (this.performanceMonitor) {
+                    this.performanceMonitor.updateFPS();
+                }
+                
+                // Update GTX 1060 Optimizer (Task 6.5)
+                if (this.gtx1060Optimizer) {
+                    this.gtx1060Optimizer.update();
+                }
+                
                 // Update input manager for smooth camera interpolation
                 if (this.inputManager) {
                     this.inputManager.update();
@@ -408,6 +558,17 @@ class MatrixField {
                     } catch (error) {
                         if (this.errorHandler) {
                             this.errorHandler.handleError('Matrix Rain Update', error);
+                        }
+                    }
+                }
+                
+                // Update StreamManager system
+                if (this.streamManager) {
+                    try {
+                        this.streamManager.update(deltaTime, scene);
+                    } catch (error) {
+                        if (this.errorHandler) {
+                            this.errorHandler.handleError('StreamManager Update', error);
                         }
                     }
                 }
@@ -465,20 +626,7 @@ class MatrixField {
                     }
                 }
                 
-                // Rotate test characters with configurable speed
-                if (this.animationConfig.characterRotation && this.testCharacters) {
-                    try {
-                        this.testCharacters.forEach((charData, index) => {
-                            if (charData.mesh) {
-                                const charRotationSpeed = this.animationConfig.rotationSpeed * (0.02 + index * 0.001);
-                                charData.mesh.rotation.y += charRotationSpeed;
-                            }
-                        });
-                    } catch (error) {
-                        // Character rotation errors are non-critical
-                        console.warn('Test character rotation error:', error);
-                    }
-                }
+                // Test character rotation disabled - will be handled by StreamManager
             } catch (error) {
                 // Critical update loop error
                 if (this.errorHandler) {
@@ -492,49 +640,27 @@ class MatrixField {
         console.log('Test content created');
     }
 
-    createTestCharacters(scene) {
-        if (!this.characterSystem || !this.characterSystem.isReady()) {
-            console.log('Character system not ready, skipping character test');
+    // createTestCharacters method removed - replaced by StreamManager system
+    
+    createTestStreams(scene) {
+        if (!this.streamManager || !this.streamManager.isInitialized) {
+            console.log('StreamManager not ready, skipping stream test');
             return;
         }
-
+        
         try {
-            // Create a few test characters in a circle with different materials
-            const testChars = [
-                { char: 'A', variant: 'foreground' },
-                { char: 'ア', variant: 'highlight' },
-                { char: '1', variant: 'rain' },
-                { char: '@', variant: 'wireframe' }
-            ];
-            const radius = 5;
-            
-            testChars.forEach((charData, index) => {
-                const geometry = this.characterSystem.getCharacterGeometry(charData.char);
-                
-                if (geometry) {
-                    // Use the new material system
-                    const characterMaterial = this.materialManager.getMaterial(charData.variant);
-                    const threeMaterial = characterMaterial.getMaterial();
-                    
-                    const mesh = new THREE.Mesh(geometry, threeMaterial);
-                    
-                    const angle = (index / testChars.length) * Math.PI * 2;
-                    mesh.position.set(
-                        Math.cos(angle) * radius,
-                        Math.sin(angle) * radius,
-                        -5
-                    );
-                    
-                    scene.add(mesh);
-                    this.testCharacters.push({ mesh, material: characterMaterial });
-                    
-                    console.log(`Added test character: ${charData.char} (${charData.variant})`);
+            // Create a few test streams to verify the system works
+            for (let i = 0; i < 3; i++) {
+                const stream = this.streamManager.createStream();
+                if (stream) {
+                    this.streamManager.addStreamToScene(stream, scene);
+                    console.log(`Created test stream ${stream.id} with ${stream.characters.length} characters`);
                 }
-            });
+            }
             
-            console.log(`Created ${this.testCharacters.length} test characters`);
+            console.log(`StreamManager test: ${this.streamManager.getActiveStreams().length} active streams`);
         } catch (error) {
-            console.error('Failed to create test characters:', error);
+            console.error('Failed to create test streams:', error);
         }
     }
 
@@ -571,6 +697,12 @@ class MatrixField {
                 console.log(`Matrix Rain - Active: ${rainStats.system.currentActiveCharacters}, Health: ${this.matrixRainSystem.getSystemHealth()}`);
             }
             
+            // Log StreamManager stats periodically
+            if (this.streamManager) {
+                const streamStats = this.streamManager.getStats();
+                console.log(`StreamManager - Active: ${streamStats.pool.activeStreams}/${streamStats.pool.maxActiveStreams}, Pool: ${streamStats.pool.inactiveStreams}/${streamStats.pool.maxPoolSize}, Efficiency: ${streamStats.pool.poolEfficiency}%, Characters: ${streamStats.totalCharacters}, Alpha: ${streamStats.alpha.minAlpha.toFixed(2)}-${streamStats.alpha.maxAlpha.toFixed(2)} (avg: ${streamStats.alpha.avgAlpha.toFixed(2)}), Frustum: ${streamStats.frustumCulling.visibleStreams}/${streamStats.streamCount} visible (${streamStats.frustumCulling.cullingRatio}% culled), LOD: Full ${streamStats.lod.distribution.full}/Med ${streamStats.lod.distribution.medium}/Low ${streamStats.lod.distribution.low} (${streamStats.lod.performanceGain} gain)`);
+            }
+            
             // Log quality management stats
             if (this.qualityManager) {
                 const qualityInfo = this.qualityManager.getPerformanceInfo();
@@ -581,6 +713,18 @@ class MatrixField {
             if (this.motionBlurManager) {
                 const motionStats = this.motionBlurManager.getStats();
                 console.log(`Motion Blur - Trails: ${motionStats.activeTrails}, Segments: ${motionStats.trailSegments}, Tracked: ${motionStats.trackedObjects}`);
+            }
+            
+            // Log Performance Monitor stats (Task 6.4)
+            if (this.performanceMonitor) {
+                const perfSummary = this.performanceMonitor.getPerformanceSummary();
+                console.log(`Performance Monitor - ${perfSummary.fps}, Performance: ${perfSummary.performance}, ${perfSummary.limits}, Warnings: ${perfSummary.warnings}, Adjustments: ${perfSummary.adjustments}`);
+            }
+            
+            // Log GTX 1060 Optimizer stats (Task 6.5)
+            if (this.gtx1060Optimizer) {
+                const gtxSummary = this.gtx1060Optimizer.getPerformanceSummary();
+                console.log(`GTX 1060 Optimizer - Profile: ${gtxSummary.profile}, ${gtxSummary.fps}, Memory: ${gtxSummary.memory}, Performance: ${gtxSummary.performance}, Pressure: ${gtxSummary.memoryPressure}, Adaptations: ${gtxSummary.adaptations}`);
             }
         }, 5000);
     }
@@ -596,6 +740,14 @@ class MatrixField {
         
         if (this.errorHandler) {
             this.errorHandler.dispose();
+        }
+        
+        if (this.performanceMonitor) {
+            this.performanceMonitor.dispose();
+        }
+        
+        if (this.gtx1060Optimizer) {
+            this.gtx1060Optimizer.dispose();
         }
         
         if (this.qualityManager) {

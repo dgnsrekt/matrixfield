@@ -478,7 +478,7 @@
         "dependencies": [
           7
         ],
-        "status": "in-progress",
+        "status": "done",
         "subtasks": [
           {
             "id": 1,
@@ -486,7 +486,7 @@
             "description": "Design and implement the basic HTML structure and CSS styling for the configuration panel overlay",
             "dependencies": [],
             "details": "Create HTML overlay panel with minimal, non-intrusive design positioned as fixed overlay. Implement CSS with semi-transparent background, rounded corners, and subtle shadows. Design compact layout that doesn't obstruct the main visual experience. Include proper z-index layering and positioning. Create responsive container structure that adapts to different screen sizes.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": ""
           },
           {
@@ -497,7 +497,7 @@
               "8.1"
             ],
             "details": "Build parameter binding system that connects UI controls to Three.js scene properties. Implement event listeners for input changes that immediately update effect parameters. Create parameter mapping for speed, character density, color themes, and effect intensity. Ensure smooth real-time updates without performance impact. Implement proper value validation and range constraints.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": ""
           },
           {
@@ -508,7 +508,7 @@
               "8.2"
             ],
             "details": "Create slider controls for speed adjustment and character density. Implement color theme selector with predefined Matrix color schemes. Add effect intensity controls for various visual effects. Include performance display toggle option. Design intuitive control labels and value displays. Implement proper input validation and smooth value transitions.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": ""
           },
           {
@@ -519,7 +519,7 @@
               "8.3"
             ],
             "details": "Create show/hide toggle mechanism with keyboard shortcut and button trigger. Implement smooth CSS transitions for panel appearance/disappearance. Add fade-in/fade-out animations with proper timing curves. Include slide or scale transitions for polished UX. Ensure panel state persists appropriately and doesn't interfere with main experience.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": ""
           },
           {
@@ -530,7 +530,7 @@
               "8.4"
             ],
             "details": "Implement preset configurations including classic Matrix mode, fast mode, and other themed settings. Create preset selector with one-click application of parameter sets. Ensure responsive design that adapts panel layout for mobile, tablet, and desktop. Implement proper scaling and repositioning for different screen orientations. Add preset management with save/load functionality for custom configurations.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": ""
           }
         ]
@@ -545,7 +545,7 @@
         "dependencies": [
           8
         ],
-        "status": "pending",
+        "status": "done",
         "subtasks": [
           {
             "id": 1,
@@ -553,7 +553,7 @@
             "description": "Create smooth mouse-based camera rotation with interpolation to avoid jarring motion",
             "dependencies": [],
             "details": "Implement mouse event listeners to track cursor position relative to viewport center. Calculate camera rotation angles based on mouse position with configurable sensitivity. Create smooth interpolation system using lerp or easing functions to prevent sudden camera movements. Add boundaries to limit maximum rotation angles. Implement proper coordinate system conversion from screen space to camera rotation values.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": ""
           },
           {
@@ -564,7 +564,7 @@
               "9.1"
             ],
             "details": "Add keydown event listeners for spacebar (pause/resume), R key (reset camera), and F key (fullscreen toggle). Implement state management for pause functionality that affects character animation and spawning. Create camera reset function that smoothly returns to default position and rotation. Implement fullscreen API integration with proper browser compatibility handling. Add visual feedback for keyboard actions.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": ""
           },
           {
@@ -575,7 +575,7 @@
               "9.2"
             ],
             "details": "Implement touch event listeners for touchstart, touchmove, and touchend events. Create gesture recognition for single-finger drag to control camera rotation similar to mouse parallax. Add pinch-to-zoom gesture support for camera distance control. Implement touch-specific sensitivity settings optimized for finger input. Add proper touch event prevention to avoid page scrolling conflicts. Create fallback touch controls for devices without gesture support.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": ""
           },
           {
@@ -586,7 +586,7 @@
               "9.3"
             ],
             "details": "Create centralized event manager for adding and removing all input listeners. Implement proper cleanup methods to prevent memory leaks when destroying the scene. Add configurable sensitivity settings for mouse, keyboard, and touch inputs. Create input validation and sanitization to handle edge cases. Implement device detection to automatically adjust default sensitivity values. Add option to disable specific input methods. Create configuration persistence using localStorage or configuration object.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": ""
           }
         ]
@@ -601,7 +601,7 @@
         "dependencies": [
           9
         ],
-        "status": "pending",
+        "status": "done",
         "subtasks": [
           {
             "id": 1,
@@ -609,7 +609,7 @@
             "description": "Create LOD system that reduces character mesh complexity based on distance from camera",
             "dependencies": [],
             "details": "Implement distance-based LOD switching with multiple mesh complexity levels. Create LOD manager that calculates camera distance and switches between high, medium, and low polygon versions of character meshes. Optimize transition smoothness to avoid visual popping. Target 3-4 LOD levels with automatic switching thresholds.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": ""
           },
           {
@@ -618,7 +618,7 @@
             "description": "Implement frustum culling to avoid rendering characters outside camera view",
             "dependencies": [],
             "details": "Create frustum culling system that checks character positions against camera frustum boundaries. Implement efficient bounding sphere/box tests for quick visibility determination. Add margin buffers to handle characters entering/leaving view smoothly. Integrate with existing character pool system for optimal performance.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": ""
           },
           {
@@ -629,7 +629,7 @@
               "10.1"
             ],
             "details": "Convert character rendering to use Three.js InstancedMesh for identical geometries. Create instance matrix management for position, rotation, and scale transformations. Implement efficient instance data updates and culling integration. Optimize material sharing across instances while maintaining individual character properties.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": ""
           },
           {
@@ -642,7 +642,7 @@
               "10.3"
             ],
             "details": "Create performance monitor that tracks frame rate and frame time consistency. Implement automatic quality scaling that adjusts LOD distances, character count, and effect intensity based on performance. Add hysteresis to prevent quality oscillation. Create smooth transitions between quality levels.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": ""
           },
           {
@@ -651,7 +651,7 @@
             "description": "Add motion blur effects for fast-moving characters using velocity-based trail rendering",
             "dependencies": [],
             "details": "Create velocity tracking for character movement and calculate motion blur intensity. Implement trail effect using velocity vectors and character speed. Add configurable blur length and opacity based on movement speed. Optimize trail rendering to maintain performance with minimal draw call overhead.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": ""
           },
           {
@@ -662,7 +662,7 @@
               "10.4"
             ],
             "details": "Define performance preset configurations with character counts, LOD distances, effect intensities, and quality settings. Create preset switching system with smooth transitions. Implement automatic hardware detection and preset recommendation. Add user interface for manual preset selection and custom configuration.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": ""
           },
           {
@@ -674,7 +674,7 @@
               "10.6"
             ],
             "details": "Create error handling for WebGL context loss, insufficient memory, and performance bottlenecks. Implement graceful degradation that automatically reduces quality when errors occur. Add fallback rendering modes for older hardware. Create error reporting and recovery systems to maintain application stability.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": ""
           }
         ]
@@ -682,8 +682,591 @@
     ],
     "metadata": {
       "created": "2025-08-13T23:08:26.268Z",
-      "updated": "2025-08-14T13:29:40.436Z",
+      "updated": "2025-08-14T16:22:19.236Z",
       "description": "Tasks for master context"
+    }
+  },
+  "improvement": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Remove Static Character System and Implement StreamManager Foundation",
+        "description": "Replace the current static character display system with a StreamManager class that handles dynamic stream creation and management",
+        "details": "Create a new StreamManager class that replaces the static character system. Remove or disable existing static character test code. Implement basic stream data structure containing character arrays, position, and velocity properties. Add methods for stream creation, destruction, and basic lifecycle management. Each stream should contain 8-12 Matrix characters spaced evenly along vertical lines. Set up random x/y spawn positions at the far z-plane (z=-100). This is the foundation that all other improvements depend on.",
+        "testStrategy": "Verify static characters are removed from display. Confirm StreamManager can create streams with proper character spacing. Test random spawn positioning across screen bounds. Validate stream data structure integrity and basic lifecycle methods.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Remove and disable existing static character test code",
+            "description": "Clean up the static character display system by removing or commenting out test code from index.js lines 387-539",
+            "dependencies": [],
+            "details": "Locate and remove/disable the static character test code in index.js (lines 387-539). Preserve any utility functions that might be reused by the new StreamManager. Ensure removal doesn't break existing CharacterSystem or MaterialManager functionality. Document what was removed for reference.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Design StreamManager class architecture and data structures",
+            "description": "Create the StreamManager class with proper stream data structure containing character arrays, position, and velocity properties",
+            "dependencies": [
+              "1.1"
+            ],
+            "details": "Design StreamManager class with stream data structure including: character array (8-12 characters), position (x, y, z), velocity vector, lifecycle state. Define methods for stream creation, destruction, and basic management. Plan integration points with existing CharacterSystem and MaterialManager. Ensure architecture supports future enhancements like physics and effects.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Implement basic stream creation with character spacing",
+            "description": "Add stream creation logic that generates streams with 8-12 Matrix characters spaced evenly along vertical lines",
+            "dependencies": [
+              "1.2"
+            ],
+            "details": "Implement stream creation method that generates individual streams with 8-12 characters spaced evenly vertically. Calculate proper spacing between characters within streams. Create character positioning logic that maintains consistent spacing. Integrate with existing character rendering system to display stream characters properly.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Add random spawn positioning system at z-plane",
+            "description": "Implement random x/y spawn positions at the far z-plane (z=-100) for new stream generation",
+            "dependencies": [
+              "1.3"
+            ],
+            "details": "Create spawn positioning system that generates random x/y coordinates within screen bounds at z=-100. Implement spawn distribution logic to ensure even coverage across the screen. Add stream spawning methods that use random positioning. Test spawn system maintains proper stream density and coverage patterns.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Implement Basic Forward Z-Axis Movement for Character Streams",
+        "description": "Add fundamental 3D movement system where character streams move from far z-plane toward camera with constant velocity",
+        "details": "Implement basic forward movement along z-axis for all character streams with constant velocity of 2-3 world units per second. Update stream positions in the animation loop, moving entire streams forward while maintaining character spacing within streams. Add stream recycling when streams pass the camera position (z > 10). Implement continuous spawning of new streams at the back to maintain stream density. This creates the basic 3D motion effect before adding acceleration physics.",
+        "testStrategy": "Verify streams move consistently toward camera. Confirm stream recycling works when passing camera. Test continuous spawning maintains target stream count. Validate character relative positions remain stable within moving streams.",
+        "priority": "high",
+        "dependencies": [
+          1
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement Constant Velocity Z-Axis Movement",
+            "description": "Add basic forward movement along z-axis for all character streams with constant velocity of 2-3 world units per second",
+            "dependencies": [],
+            "details": "Implement constant velocity movement system that updates all stream positions in the animation loop. Each stream should move forward along the z-axis at 2-3 world units per second while maintaining character spacing within streams. Update the StreamManager to handle position updates and ensure smooth, consistent movement for all active streams.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Add Stream Recycling System",
+            "description": "Implement stream recycling when streams pass the camera position (z > 10)",
+            "dependencies": [
+              "2.1"
+            ],
+            "details": "Create recycling system that detects when streams have moved past the camera (z-position > 10) and resets them to the back of the scene. Implement cleanup logic to handle stream lifecycle and ensure proper resource management. The recycling system should seamlessly move streams from front to back without visual disruption.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Create Continuous Spawning System",
+            "description": "Implement continuous spawning of new streams at the back to maintain target stream density",
+            "dependencies": [
+              "2.2"
+            ],
+            "details": "Develop spawning system that maintains consistent stream density by creating new streams at the back of the scene as others are recycled. Monitor active stream count and spawn new streams as needed to maintain target density. Ensure spawning system works efficiently with the recycling system to create seamless continuous movement effect.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Add Distance-Based Character Scaling System",
+        "description": "Implement perspective scaling where characters scale from 0.1x to 2.0x size based on their z-position distance from camera",
+        "details": "Implement scaling formula: characterSize = baseSize * (1 + (zPosition + 100) / 110 * 1.9) where characters at z=-100 are 0.1x size and characters at z=10 are 2.0x size. Apply scaling to all characters in streams based on their current z-position. Ensure smooth scaling transitions as streams move forward. Characters should start as barely visible dots, become recognizable symbols in middle distance, and appear large when close. Update rendering pipeline to handle variable character sizes efficiently.",
+        "testStrategy": "Verify characters start as small dots at far distance. Confirm smooth scaling transitions during movement. Test characters reach 2x size near camera. Validate scaling formula produces expected size ratios at key z-positions.",
+        "priority": "high",
+        "dependencies": [
+          2
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement scaling formula calculation",
+            "description": "Create the mathematical scaling formula: baseSize * (1 + (zPosition + 100) / 110 * 1.9) to calculate character sizes based on z-position",
+            "dependencies": [],
+            "details": "Implement the scaling formula that maps z-positions from -100 to 10 to scale multipliers from 0.1x to 2.0x. Create a utility function that takes z-position and base size as inputs and returns the calculated character size. Ensure the formula produces smooth scaling transitions and handles edge cases properly.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Apply scaling to all stream characters based on z-position",
+            "description": "Integrate the scaling formula with the stream character system to dynamically scale characters based on their current z-position",
+            "dependencies": [
+              "3.1"
+            ],
+            "details": "Update the stream rendering system to apply the scaling formula to each character based on its current z-position. Ensure characters start as barely visible dots at z=-100, become recognizable symbols in middle distance, and appear large when close at z=10. Implement smooth scaling transitions as streams move forward through the z-space.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Update rendering pipeline for variable character sizes",
+            "description": "Optimize the rendering system to efficiently handle characters with dynamically changing sizes",
+            "dependencies": [
+              "3.2"
+            ],
+            "details": "Modify the Three.js rendering pipeline to efficiently handle variable character sizes. Update geometry, materials, and rendering loops to accommodate dynamic scaling without performance degradation. Ensure proper depth sorting and optimize for smooth frame rates with hundreds of dynamically scaled characters. Test rendering performance with full-scale stream system.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Implement Starfield Acceleration Physics",
+        "description": "Replace constant velocity with exponential acceleration system mimicking Windows XP starfield behavior",
+        "details": "Implement exponential acceleration where streams start at 0.1 world units/second at z=-100 and accelerate to 15+ world units/second near the camera. Use acceleration formula: velocity = baseVelocity * Math.pow(2, (zPosition + 100) / 40) to create smooth exponential increase. Update stream movement to use current velocity rather than constant speed. This creates the classic starfield 'warp speed' effect where distant objects move slowly and nearby objects streak past rapidly.",
+        "testStrategy": "Verify streams start with slow movement at back. Confirm exponential velocity increase as streams approach. Test streams reach target velocity of 15+ units/second near camera. Validate smooth acceleration curve without jerky movements.",
+        "priority": "high",
+        "dependencies": [
+          3
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Replace Constant Velocity with Exponential Acceleration Formula",
+            "description": "Implement the exponential acceleration formula velocity = baseVelocity * Math.pow(2, (zPosition + 100) / 40) to replace constant speed movement",
+            "dependencies": [],
+            "details": "Replace the existing constant velocity system from Task 2 with exponential acceleration. Implement the formula where baseVelocity is 0.1 world units/second, and velocity increases exponentially based on z-position. Streams at z=-100 should start at 0.1 units/second and reach 15+ units/second as they approach the camera. Add velocity calculation method that takes current z-position as input and returns appropriate velocity value.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Update Movement System to Use Current Velocity",
+            "description": "Modify the stream movement system to use dynamically calculated velocity instead of constant speed for each frame",
+            "dependencies": [
+              "4.1"
+            ],
+            "details": "Update the animation loop and stream movement logic to calculate velocity for each stream based on its current z-position rather than using a fixed speed value. Modify the position update mechanism to call the velocity calculation function each frame and apply the result to stream movement. Ensure the movement system properly handles the transition from slow to fast speeds as streams progress forward.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Fine-tune Acceleration Curve for Smooth Warp Speed Effect",
+            "description": "Optimize the acceleration parameters and curve to achieve smooth 'warp speed' effect without jarring movements",
+            "dependencies": [
+              "4.2"
+            ],
+            "details": "Test and adjust the acceleration formula parameters to ensure smooth visual transitions. Fine-tune the base velocity, exponent base (currently 2), and scaling factor (currently 40) to achieve the desired warp speed effect that mimics Windows XP starfield behavior. Verify that acceleration feels natural without sudden jumps or stuttering. Test edge cases where streams transition between speed zones and ensure consistent frame-to-frame velocity changes.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Enhance Character Rendering with Alpha Blending and Depth Effects",
+        "description": "Add smooth alpha transitions and visual effects for characters based on distance to improve the 3D depth illusion",
+        "details": "Implement alpha blending where characters fade in from transparent at far distances to fully opaque in middle distance. Add distance-based alpha calculation: alpha = Math.min(1.0, (zPosition + 100) / 60) so characters at z=-100 are invisible, becoming fully visible by z=-40. Add subtle glow effects for near characters to enhance the digital aesthetic. Implement smooth color transitions and ensure proper depth sorting for transparent characters. This enhances the visual appeal of the 3D rain effect.",
+        "testStrategy": "Verify characters fade in smoothly from transparent to opaque. Confirm glow effects appear on near characters. Test alpha blending doesn't cause performance issues. Validate depth sorting works correctly with transparent characters.",
+        "priority": "medium",
+        "dependencies": [
+          4
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement distance-based alpha calculation formula",
+            "description": "Add alpha calculation using Math.min(1.0, (zPosition + 100) / 60) for smooth transparency transitions",
+            "dependencies": [],
+            "details": "Implement the alpha calculation formula where characters at z=-100 are invisible (alpha=0) and become fully visible (alpha=1) by z=-40. Update the character rendering pipeline to apply this alpha value to each character based on its current z-position. Ensure the calculation is performed efficiently in the rendering loop.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Add subtle glow effects for near characters",
+            "description": "Implement glow rendering effects for characters that are close to the camera to enhance digital aesthetic",
+            "dependencies": [
+              "5.1"
+            ],
+            "details": "Create glow effects for characters with high alpha values (close to camera). Implement shader-based glow or post-processing bloom effect. The glow should be subtle and enhance the digital Matrix aesthetic without overwhelming the character visibility. Apply glow intensity based on proximity to camera.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Implement smooth color transitions",
+            "description": "Add smooth color interpolation based on distance and alpha values for enhanced visual appeal",
+            "dependencies": [
+              "5.1"
+            ],
+            "details": "Implement color transitions that work in conjunction with alpha blending. Characters should have smooth color shifts as they move through different z-positions. Integrate with existing MaterialManager system to maintain consistent color schemes while adding distance-based variations.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Ensure proper depth sorting for transparent characters",
+            "description": "Implement depth sorting system to handle transparent character rendering correctly",
+            "dependencies": [
+              "5.1",
+              "5.2",
+              "5.3"
+            ],
+            "details": "Implement proper depth sorting for transparent characters to prevent rendering artifacts. Sort characters back-to-front for correct alpha blending. Optimize the sorting algorithm to maintain performance with up to 400 characters. Ensure integration with existing rendering pipeline without performance degradation.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Optimize Stream Performance with Object Pooling and Culling",
+        "description": "Implement performance optimizations including stream object pooling, frustum culling, and LOD system for maintaining 60fps",
+        "details": "Create object pool for stream and character reuse to prevent garbage collection during continuous spawning. Implement frustum culling to skip rendering streams outside the visible area. Add LOD system with simplified rendering for distant streams (z < -80). Limit maximum active streams to 40 and total characters to 400. Implement performance monitoring to track fps and memory usage. Target 60fps on GTX 1060 equivalent hardware with memory usage under 200MB.",
+        "testStrategy": "Verify object pooling prevents memory leaks during extended operation. Confirm frustum culling improves performance with off-screen streams. Test LOD system reduces detail appropriately for distant streams. Validate performance targets on target hardware specifications.",
+        "priority": "medium",
+        "dependencies": [
+          5
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Create Object Pool for Stream and Character Reuse",
+            "description": "Implement object pooling system to reuse stream and character instances, preventing garbage collection during continuous spawning",
+            "dependencies": [],
+            "details": "Integrate with existing CharacterPool system to create unified object pool for streams and characters. Implement pool allocation/deallocation methods that reuse instances instead of creating new ones. Add pool size management with initial capacity of 50 streams and 500 characters. Implement pool overflow handling and cleanup mechanisms. Ensure pool integration doesn't break existing character spawning logic.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Implement Frustum Culling System",
+            "description": "Add frustum culling to skip rendering streams outside the visible camera area",
+            "dependencies": [
+              "6.1"
+            ],
+            "details": "Build on existing FrustumCuller to implement stream-level culling. Calculate camera frustum bounds and test stream bounding boxes against visible area. Skip rendering for streams completely outside frustum while maintaining their logical updates. Implement efficient culling checks that run before expensive rendering operations. Add debug visualization for culling boundaries during development.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Add LOD System with Simplified Rendering",
+            "description": "Implement Level of Detail system with simplified rendering for distant streams (z < -80)",
+            "dependencies": [
+              "6.2"
+            ],
+            "details": "Create LOD levels based on z-distance: full detail (z > -80), medium detail (z -80 to -120), low detail (z < -120). Implement simplified rendering for distant streams using fewer vertices, reduced character detail, and optimized shaders. Add smooth LOD transitions to prevent popping artifacts. Integrate with existing rendering pipeline while maintaining visual quality for near streams.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Implement Performance Monitoring and Limits",
+            "description": "Add performance monitoring system and enforce limits of 40 streams and 400 characters maximum",
+            "dependencies": [
+              "6.3"
+            ],
+            "details": "Implement FPS monitoring with rolling average calculation. Add memory usage tracking for streams and characters. Create performance limiter that enforces maximum 40 active streams and 400 total characters. Implement dynamic quality adjustment when performance targets aren't met. Add performance metrics display for debugging and optimization. Create performance warning system when approaching limits.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Optimize for 60fps Target on GTX 1060 Hardware",
+            "description": "Fine-tune all optimizations to achieve consistent 60fps performance on GTX 1060 equivalent hardware with under 200MB memory usage",
+            "dependencies": [
+              "6.4"
+            ],
+            "details": "Profile performance on target hardware specification (GTX 1060, 8GB RAM). Optimize rendering pipeline bottlenecks identified through profiling. Fine-tune LOD distances, culling thresholds, and pool sizes for optimal performance. Implement adaptive quality system that reduces detail when performance drops below 58fps. Add memory pressure monitoring to keep usage under 200MB. Create performance test suite for regression testing.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Integrate Mouse Parallax with Stream System",
+        "description": "Update existing mouse parallax system to work smoothly with the new stream-based rain effect without disrupting core motion",
+        "details": "Modify existing mouse parallax to apply subtle camera angle shifts that affect stream rendering without disrupting the forward z-axis movement. Mouse movement should create gentle x/y offset to stream positions, giving impression of looking around the 3D space. Keep parallax effect subtle (max 10% position offset) to maintain the core rain experience. Ensure mouse interactions feel responsive while preserving the immersive starfield motion. Update camera matrix calculations to blend parallax with stream perspective.",
+        "testStrategy": "Verify mouse movement creates subtle viewing angle changes. Confirm parallax doesn't disrupt core stream movement patterns. Test parallax feels natural and responsive. Validate camera calculations maintain proper perspective with both effects active.",
+        "priority": "medium",
+        "dependencies": [
+          6
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Modify InputManager mouse parallax for camera angle shifts",
+            "description": "Update existing InputManager mouse parallax system to apply subtle camera angle shifts instead of direct position offsets",
+            "dependencies": [],
+            "details": "Modify the existing mouse tracking in InputManager to calculate camera angle shifts based on mouse position. Convert mouse coordinates to subtle rotation angles (max 5 degrees) for x and y axes. Update the parallax calculation to work with camera orientation rather than direct position manipulation. Ensure mouse sensitivity is appropriate for smooth camera movement without being too twitchy or unresponsive.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Apply gentle x/y offset to stream positions with 10% max offset",
+            "description": "Implement stream position offsetting based on camera parallax angles with maximum 10% displacement",
+            "dependencies": [
+              "7.1"
+            ],
+            "details": "Calculate x/y position offsets for all character streams based on the camera parallax angles from mouse input. Apply gentle offset multiplier (max 10% of screen dimensions) to stream positions to create the illusion of looking around the 3D space. Ensure offsets are smooth and don't cause jarring movements. Maintain the forward z-axis movement while adding the subtle x/y displacement. Test that the effect feels natural and doesn't disrupt the core rain motion.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Update camera matrix calculations to blend parallax with stream perspective",
+            "description": "Integrate parallax camera movements with existing stream perspective calculations for seamless blending",
+            "dependencies": [
+              "7.2"
+            ],
+            "details": "Update the camera transformation matrix to combine the mouse parallax angles with the existing perspective projection for stream rendering. Ensure the parallax effect works harmoniously with the forward z-axis movement and distance-based scaling systems. Implement smooth blending between camera angle changes and maintain proper perspective calculations. Validate that the combined camera matrix produces the expected visual result of looking around the 3D rain environment while preserving core motion patterns.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Add Configuration Controls for Rain Density and Starfield Parameters",
+        "description": "Create user interface controls for adjusting stream count, rain intensity, acceleration strength, and visual effects",
+        "details": "Add configuration panel controls for: stream density (10-50 active streams), rain intensity (spawn rate multiplier 0.5x-3x), starfield acceleration strength (0.5x-2x velocity multiplier), and character scaling intensity (0.5x-1.5x size multiplier). Implement real-time parameter updates that smoothly adjust the effect without jarring transitions. Add presets for 'Gentle Rain', 'Matrix Storm', and 'Starfield Warp'. Store user preferences in localStorage. Ensure configuration UI doesn't interfere with the immersive effect.",
+        "testStrategy": "Verify all configuration controls update effects in real-time. Confirm smooth transitions when changing parameters. Test preset configurations work as expected. Validate settings persist across browser sessions.",
+        "priority": "medium",
+        "dependencies": [
+          7
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Extend ConfigurationPanel with Stream Density and Effect Intensity Controls",
+            "description": "Add UI controls for stream density (10-50), rain intensity multiplier (0.5x-3x), acceleration strength (0.5x-2x), and character scaling (0.5x-1.5x)",
+            "dependencies": [],
+            "details": "Extend the existing ConfigurationPanel component to include sliders/inputs for: stream density control (10-50 active streams), rain intensity multiplier (0.5x-3x spawn rate), starfield acceleration strength (0.5x-2x velocity multiplier), and character scaling intensity (0.5x-1.5x size multiplier). Design controls to be intuitive and clearly labeled with current values displayed.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Implement Real-Time Parameter Updates with Smooth Transitions",
+            "description": "Create smooth parameter transition system that updates effects in real-time without jarring visual changes",
+            "dependencies": [
+              "8.1"
+            ],
+            "details": "Implement smooth interpolation system for parameter changes. Use requestAnimationFrame-based transitions to gradually adjust stream count, spawn rates, and physics parameters over 200-500ms duration. Ensure transitions don't cause visual stuttering or abrupt changes. Add parameter validation to prevent invalid ranges.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Add Preset Configuration System",
+            "description": "Implement preset configurations for 'Gentle Rain', 'Matrix Storm', and 'Starfield Warp' effects",
+            "dependencies": [
+              "8.2"
+            ],
+            "details": "Create preset system with three configurations: 'Gentle Rain' (20 streams, 0.7x intensity, 0.8x acceleration), 'Matrix Storm' (40 streams, 2.5x intensity, 1.0x acceleration), 'Starfield Warp' (25 streams, 1.0x intensity, 2.0x acceleration). Add preset selection dropdown and smooth transitions between presets using the parameter update system.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Implement localStorage Persistence for User Preferences",
+            "description": "Store and restore user configuration settings across browser sessions using localStorage",
+            "dependencies": [
+              "8.3"
+            ],
+            "details": "Implement localStorage persistence for all configuration parameters including custom settings and selected presets. Save settings immediately when changed, load on page initialization. Add error handling for localStorage unavailable scenarios with graceful fallback to defaults. Ensure configuration UI state reflects loaded preferences.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "title": "Implement Stream-Based Character Variation and Randomization",
+        "description": "Add proper Matrix character selection and variation within streams using existing character set management",
+        "details": "Integrate existing Matrix character set (Katakana, alphanumeric, symbols) with stream-based spawning. Each stream should randomly select character types with possible variation within the same stream. Implement character cycling where characters in streams change periodically to create the authentic Matrix digital rain effect. Add character selection weights favoring Katakana characters (60%) with alphanumeric (30%) and symbols (10%). Ensure character selection maintains visual coherence within streams while providing enough variation.",
+        "testStrategy": "Verify streams use proper Matrix character sets. Confirm character distribution matches specified weights. Test character cycling creates dynamic visual interest. Validate character selection maintains stream visual coherence.",
+        "priority": "medium",
+        "dependencies": [
+          8
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Integrate CharacterSetManager with Stream Spawning",
+            "description": "Connect existing CharacterSetManager to stream creation process for proper Matrix character selection",
+            "dependencies": [],
+            "details": "Modify stream creation logic to use CharacterSetManager for character selection instead of placeholder characters. Update StreamManager to initialize characters using proper Matrix character sets (Katakana, alphanumeric, symbols). Ensure each stream gets assigned appropriate characters from the available character pools during spawning.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Implement Weighted Character Selection System",
+            "description": "Add character type weighting system with 60% Katakana, 30% alphanumeric, 10% symbols distribution",
+            "dependencies": [
+              "9.1"
+            ],
+            "details": "Create weighted random selection algorithm that favors Katakana characters (60% probability), followed by alphanumeric characters (30%), and symbols (10%). Implement this selection during stream character initialization and ensure the distribution is maintained across all spawned streams. Add configuration options for adjusting weights if needed.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Add Character Cycling System for Dynamic Effects",
+            "description": "Implement periodic character changes within streams to create authentic Matrix digital rain cycling",
+            "dependencies": [
+              "9.2"
+            ],
+            "details": "Add character cycling mechanism where characters in streams periodically change to different characters from the same weighted pools. Implement timing system where characters cycle every 0.5-1.5 seconds with randomized intervals. Maintain visual coherence by keeping character types consistent within streams while allowing individual character variations. Ensure cycling creates dynamic visual interest without being too distracting.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "title": "Final Integration Testing and Performance Validation",
+        "description": "Comprehensive testing of the complete Matrix Rain Starfield system with performance validation and user experience verification",
+        "details": "Conduct comprehensive testing of the complete system including: stream spawning and lifecycle management, starfield acceleration physics, distance-based scaling and alpha effects, mouse parallax integration, configuration system functionality, and performance under extended use. Validate 60fps performance with 300+ active characters across 25+ streams. Test memory stability over 30+ minutes of continuous operation. Verify the effect delivers the promised 'Matrix rain meets starfield' experience. Fix any remaining integration issues and polish visual transitions.",
+        "testStrategy": "Perform extended testing sessions to verify performance targets. Conduct user experience testing to confirm immersive effect. Validate memory usage remains under 200MB during continuous operation. Test all configuration combinations work properly. Verify the complete system delivers the specified Matrix rain starfield experience.",
+        "priority": "medium",
+        "dependencies": [
+          9,
+          "11"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Comprehensive System Integration Testing",
+            "description": "Test all system components working together: stream lifecycle management, starfield acceleration physics, distance-based scaling and alpha effects, and mouse parallax integration",
+            "dependencies": [],
+            "details": "Execute comprehensive testing of integrated system components including stream spawning/lifecycle management, exponential acceleration physics from Task 4, distance-based scaling and alpha effects, and mouse parallax integration from Task 7. Verify all systems work harmoniously without conflicts. Test configuration system functionality across all integrated features. Validate smooth transitions between different system states.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Performance Validation Under Load",
+            "description": "Validate system maintains 60fps performance with 300+ active characters across 25+ streams under continuous operation",
+            "dependencies": [
+              "10.1"
+            ],
+            "details": "Conduct performance testing to validate 60fps target with high character and stream counts. Test with 300+ active characters distributed across 25+ streams simultaneously. Monitor frame rate consistency during peak load conditions. Validate performance optimizations from Task 6 are effective. Test on target hardware specifications (GTX 1060 equivalent). Document performance metrics and identify any bottlenecks.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Memory Stability Testing",
+            "description": "Conduct extended 30+ minute continuous operation testing to verify memory usage remains stable under 200MB",
+            "dependencies": [
+              "10.1"
+            ],
+            "details": "Execute extended testing sessions of 30+ minutes continuous operation to detect memory leaks and validate stability. Monitor memory usage throughout testing period, ensuring it remains consistently under 200MB target. Test object pooling implementation from Task 6 prevents memory accumulation. Validate garbage collection efficiency during continuous stream spawning and destruction. Document memory usage patterns and identify any stability issues.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "User Experience and Visual Quality Validation",
+            "description": "Test and validate the complete system delivers the promised immersive 'Matrix rain meets starfield' visual experience",
+            "dependencies": [
+              "10.2",
+              "10.3"
+            ],
+            "details": "Conduct user experience testing to verify the system delivers the specified 'Matrix rain meets starfield' immersive effect. Validate visual appeal of combined rain streams with starfield acceleration physics. Test that mouse parallax enhances rather than detracts from the core experience. Verify distance-based scaling and alpha effects create proper depth perception. Assess overall visual cohesion and immersive quality of the complete integrated system.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Integration Issue Resolution and Visual Polish",
+            "description": "Identify and resolve any remaining integration issues while polishing visual transitions and system interactions",
+            "dependencies": [
+              "10.4"
+            ],
+            "details": "Address any integration issues discovered during comprehensive testing phases. Polish visual transitions between different system states and effects. Fine-tune interaction between stream lifecycle management and performance optimizations. Resolve any conflicts between mouse parallax and starfield acceleration. Optimize visual transitions for smooth, seamless effect changes. Implement final adjustments to achieve cohesive Matrix rain starfield experience.",
+            "status": "pending",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "title": "Character Validation and Geometry Compatibility System",
+        "description": "Fix console errors by validating character sets against available geometry",
+        "details": "",
+        "testStrategy": "",
+        "status": "done",
+        "dependencies": [
+          "9"
+        ],
+        "priority": "medium",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Validate Character Sets Against Available Geometry",
+            "description": "Add validation methods to check each character set against GeometryPool availability during initialization",
+            "details": "",
+            "status": "done",
+            "dependencies": [],
+            "parentTaskId": 11
+          },
+          {
+            "id": 2,
+            "title": "Filter Unsupported Characters from CharacterSetManager",
+            "description": "Remove characters that fail geometry validation and update character sets to only include renderable characters",
+            "details": "",
+            "status": "done",
+            "dependencies": [
+              "11.1"
+            ],
+            "parentTaskId": 11
+          },
+          {
+            "id": 3,
+            "title": "Create Validated Character Pool for Weighted Selection",
+            "description": "Build verified character pools and re-enable the proper 60% Katakana, 30% alphanumeric, 10% symbols distribution safely",
+            "details": "",
+            "status": "done",
+            "dependencies": [
+              "11.2"
+            ],
+            "parentTaskId": 11
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "created": "2025-08-14T16:48:57.081Z",
+      "updated": "2025-08-14T23:35:36.188Z",
+      "description": "Tasks for improvement context"
     }
   }
 }

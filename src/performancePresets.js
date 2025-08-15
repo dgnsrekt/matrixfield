@@ -171,6 +171,80 @@ export class PerformancePresets {
                 }
             },
 
+            'gtx1060': {
+                name: 'GTX 1060 Optimized',
+                description: 'Optimized for GTX 1060 - 60fps target with <200MB memory',
+                targetFPS: 60,
+                icon: '🎯',
+                settings: {
+                    rendering: {
+                        pixelRatio: 1.0,
+                        antialias: true,
+                        shadowMap: true,
+                        logarithmicDepthBuffer: false
+                    },
+                    postProcessing: {
+                        enabled: true,
+                        bloom: true,
+                        depthOfField: false,  // Disabled for performance
+                        fxaa: true
+                    },
+                    matrixRain: {
+                        density: 100,          // Optimized for GTX 1060
+                        spawnRate: 8,
+                        maxActiveCharacters: 275,  // Task 6.5 optimized limit
+                        poolSize: 200
+                    },
+                    lod: {
+                        enabled: true,
+                        aggressiveness: 1.2,   // More aggressive than medium
+                        levels: [
+                            { name: 'high', distance: 25, curveSegments: 3, detail: 0.9 },
+                            { name: 'medium', distance: 45, curveSegments: 2, detail: 0.6 },
+                            { name: 'low', distance: 70, curveSegments: 1, detail: 0.4 },
+                            { name: 'minimal', distance: 120, curveSegments: 1, detail: 0.2 }
+                        ]
+                    },
+                    frustumCulling: {
+                        enabled: true,
+                        margin: 0.5,           // Aggressive culling for performance
+                        updateFrequency: 3,    // Frequent updates
+                        aggressiveCulling: true,
+                        maxDistance: 150
+                    },
+                    instancedRendering: {
+                        enabled: true,
+                        maxInstancesPerBatch: 150
+                    },
+                    motionBlur: {
+                        enabled: true,
+                        characterTrails: {
+                            enabled: true,
+                            maxTrailLength: 3,     // Reduced for performance
+                            opacityFalloff: 0.9
+                        }
+                    },
+                    qualityAdjustment: {
+                        enabled: true,
+                        targetFPS: 60,
+                        adaptiveThreshold: 58,     // Task 6.5 requirement
+                        criticalThreshold: 50,
+                        aggressiveMode: false
+                    },
+                    streams: {
+                        maxStreams: 25,            // GTX 1060 optimized
+                        targetStreams: 20,
+                        charactersPerStream: { min: 8, max: 11 }
+                    },
+                    memory: {
+                        target: 200 * 1024 * 1024,   // 200MB target
+                        warning: 180 * 1024 * 1024,  // 180MB warning
+                        optimizeTextures: true,
+                        optimizeGeometry: true
+                    }
+                }
+            },
+
             'high': {
                 name: 'High Quality',
                 description: 'Enhanced visuals for modern hardware',

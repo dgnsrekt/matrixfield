@@ -7,7 +7,7 @@ export class CharacterGeometry {
         this.geometryCache = new Map();
         this.defaultConfig = {
             size: 1.0,
-            height: 0.2,
+            depth: 0.2,
             curveSegments: 4,
             bevelEnabled: false,
             bevelThickness: 0.02,
@@ -69,7 +69,7 @@ export class CharacterGeometry {
         const textGeometry = new TextGeometry(character, {
             font: font,
             size: config.size,
-            height: config.height,
+            depth: config.depth,
             curveSegments: config.curveSegments,
             bevelEnabled: config.bevelEnabled,
             bevelThickness: config.bevelThickness,
@@ -95,9 +95,9 @@ export class CharacterGeometry {
         try {
             // Create a simple box geometry as fallback
             const size = config.size || 1.0;
-            const height = config.height || 0.2;
+            const depth = config.depth || 0.2;
             
-            const geometry = new THREE.BoxGeometry(size * 0.6, size, height);
+            const geometry = new THREE.BoxGeometry(size * 0.6, size, depth);
             console.log('Using fallback box geometry');
             return geometry;
         } catch (error) {

@@ -1,0 +1,37 @@
+# Task ID: 1
+# Title: Remove Static Character System and Implement StreamManager Foundation
+# Status: done
+# Dependencies: None
+# Priority: high
+# Description: Replace the current static character display system with a StreamManager class that handles dynamic stream creation and management
+# Details:
+Create a new StreamManager class that replaces the static character system. Remove or disable existing static character test code. Implement basic stream data structure containing character arrays, position, and velocity properties. Add methods for stream creation, destruction, and basic lifecycle management. Each stream should contain 8-12 Matrix characters spaced evenly along vertical lines. Set up random x/y spawn positions at the far z-plane (z=-100). This is the foundation that all other improvements depend on.
+
+# Test Strategy:
+Verify static characters are removed from display. Confirm StreamManager can create streams with proper character spacing. Test random spawn positioning across screen bounds. Validate stream data structure integrity and basic lifecycle methods.
+
+# Subtasks:
+## 1. Remove and disable existing static character test code [done]
+### Dependencies: None
+### Description: Clean up the static character display system by removing or commenting out test code from index.js lines 387-539
+### Details:
+Locate and remove/disable the static character test code in index.js (lines 387-539). Preserve any utility functions that might be reused by the new StreamManager. Ensure removal doesn't break existing CharacterSystem or MaterialManager functionality. Document what was removed for reference.
+
+## 2. Design StreamManager class architecture and data structures [done]
+### Dependencies: 1.1
+### Description: Create the StreamManager class with proper stream data structure containing character arrays, position, and velocity properties
+### Details:
+Design StreamManager class with stream data structure including: character array (8-12 characters), position (x, y, z), velocity vector, lifecycle state. Define methods for stream creation, destruction, and basic management. Plan integration points with existing CharacterSystem and MaterialManager. Ensure architecture supports future enhancements like physics and effects.
+
+## 3. Implement basic stream creation with character spacing [done]
+### Dependencies: 1.2
+### Description: Add stream creation logic that generates streams with 8-12 Matrix characters spaced evenly along vertical lines
+### Details:
+Implement stream creation method that generates individual streams with 8-12 characters spaced evenly vertically. Calculate proper spacing between characters within streams. Create character positioning logic that maintains consistent spacing. Integrate with existing character rendering system to display stream characters properly.
+
+## 4. Add random spawn positioning system at z-plane [done]
+### Dependencies: 1.3
+### Description: Implement random x/y spawn positions at the far z-plane (z=-100) for new stream generation
+### Details:
+Create spawn positioning system that generates random x/y coordinates within screen bounds at z=-100. Implement spawn distribution logic to ensure even coverage across the screen. Add stream spawning methods that use random positioning. Test spawn system maintains proper stream density and coverage patterns.
+

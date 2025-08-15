@@ -1,0 +1,72 @@
+<context>
+# Overview  
+The Matrix Rain Starfield Effect V2 addresses critical gaps in the current implementation that fails to deliver the core promised experience. The current system displays static Matrix characters that only respond to mouse movement, completely missing the fundamental "Matrix rain meets Windows XP starfield" concept. This improvement implements the true Matrix rain behavior combined with 3D starfield motion dynamics where characters start as distant points, accelerate toward the viewer, and grow in size as they approach - creating the immersive depth and motion experience originally specified.
+
+The improvements solve the core implementation failure where users currently see a few static characters instead of the promised continuous stream of Matrix characters flying toward them at varying speeds with starfield acceleration dynamics.
+
+# Core Features  
+**True Matrix Rain Streams**: Implements continuous vertical streams of Matrix characters that spawn from the far z-plane and move toward the camera with starfield acceleration. This is critical because the current implementation has no rain behavior at all - characters are completely static. The system must continuously spawn new character streams from the back, animate them forward with increasing speed, and create the classic "digital waterfall" effect combined with 3D depth.
+
+**Starfield Motion Dynamics**: Characters start as small distant points and grow larger as they accelerate toward the viewer, exactly like the Windows XP starfield screensaver. This replaces the current static character display with true depth-based scaling and acceleration physics. Characters should begin nearly invisible at the far z-plane, gradually become recognizable as Matrix symbols, and reach full size as they approach the camera position.
+
+**Continuous Character Spawning System**: Implements a robust spawning system that continuously creates new Matrix character streams at random positions across the screen. Unlike the current system with a few fixed characters, this creates hundreds of character streams that spawn, move, and despawn dynamically to maintain the illusion of infinite rain falling through 3D space.
+
+**Stream-Based Organization**: Organizes characters into vertical streams rather than individual objects, where each stream contains multiple characters moving at the same speed. This creates the authentic Matrix rain effect where characters follow each other in vertical lines while the entire stream moves through 3D space with starfield physics.
+
+**Distance-Based Visual Scaling**: Implements proper perspective scaling where characters scale from 0.1x to 2.0x size based on their z-position. Characters should be barely visible dots when far away, become readable symbols in the middle distance, and appear large and prominent when close to the camera.
+
+# User Experience  
+**Primary Enhancement Goal**: Transform the current static display into an immersive Matrix rain experience that immediately captures attention and creates the sense of moving through a 3D digital space filled with falling code.
+
+**Key User Flows**: Users should immediately see streams of Matrix characters raining down and flying toward them, creating depth and movement. The mouse parallax should subtly affect the camera angle while maintaining the core rain effect. Users should feel like they're flying through digital rain rather than looking at static symbols.
+
+**UI/UX Improvements**: The configuration panel should include controls for rain density, speed, stream count, and starfield acceleration. Users should be able to adjust the intensity of the 3D effect while maintaining the core rain behavior. The interface must not interfere with the immersive rain effect.
+</context>
+<PRD>
+# Technical Architecture  
+**Stream Management System**: Replace the current static character system with a StreamManager that creates and manages vertical streams of characters. Each stream contains 5-15 characters spaced evenly along the stream length. Streams spawn at random x/y positions at the far z-plane and move forward with acceleration.
+
+**Character Lifecycle Enhancement**: Implement proper character lifecycle where characters are created as part of streams, move through 3D space with their stream, scale based on distance, and are recycled when they pass the camera. The current system's static characters must be replaced with dynamic stream-based spawning.
+
+**Starfield Physics Engine**: Create a physics system that applies starfield acceleration to character streams. Streams start with low velocity at the back and accelerate exponentially as they approach the camera. Implement distance-based scaling where character size = baseSize * (1 + zPosition/maxDistance * scaleMultiplier).
+
+**Stream Rendering System**: Enhance the existing rendering pipeline to handle stream-based characters with proper depth sorting and perspective scaling. Characters within streams must maintain their relative positions while the entire stream moves through 3D space.
+
+**Performance Optimization for Streams**: Adapt the existing LOD, frustum culling, and instanced rendering systems to work with stream-based character organization. Streams outside the view frustum should be culled entirely, and distant streams should use simplified character representations.
+
+# Development Roadmap  
+**Phase 1 - Core Stream Implementation**: Replace static character display with basic stream spawning and movement system. Implement StreamManager class that creates vertical character streams at random positions. Add basic forward z-axis movement with constant velocity to prove the concept works. Remove or disable the current static character test system.
+
+**Phase 2 - Starfield Physics**: Implement starfield acceleration where streams start slow and accelerate toward the camera. Add distance-based character scaling so characters grow from points to full size. Implement exponential velocity increase based on z-position to create the classic starfield "warp speed" effect.
+
+**Phase 3 - Visual Polish**: Enhance character scaling transitions to be smooth and visually appealing. Implement proper alpha blending for distant characters so they fade in as they approach. Add stream-based effects like trailing and glow that work with the 3D movement system.
+
+**Phase 4 - Performance & Interaction**: Integrate the stream system with existing performance optimization features. Ensure mouse parallax works smoothly with the rain effect without disrupting the core motion. Add configuration controls for rain intensity, stream density, and starfield acceleration strength.
+
+# Logical Dependency Chain
+**Foundation Repair**: Start by fixing the core character spawning system to create continuous streams instead of static objects. This is the highest priority as the current implementation completely fails to deliver the promised effect. Build a working stream spawning system before adding any visual enhancements.
+
+**Motion Implementation**: Implement basic forward z-axis movement for streams to create the 3D motion effect. This must work before adding starfield acceleration or scaling features. Get streams moving toward the camera with simple constant velocity first.
+
+**Starfield Enhancement**: Add acceleration and scaling physics to transform the basic movement into true starfield dynamics. Implement distance-based scaling and exponential acceleration to achieve the Windows XP starfield effect combined with Matrix characters.
+
+**Integration and Polish**: Integrate the new stream system with existing configuration, performance, and interaction systems. Ensure the mouse parallax, configuration panel, and performance optimizations work properly with the new stream-based architecture.
+
+# Risks and Mitigations  
+**Performance Impact of Continuous Spawning**: Risk that continuous stream creation and destruction could impact frame rate. Mitigation involves reusing stream objects through pooling, limiting maximum active streams, and implementing aggressive culling for off-screen streams.
+
+**Visual Complexity Overwhelming Users**: Risk that the intense rain effect could be too visually busy or cause motion sickness. Mitigation includes configurable intensity settings, optional reduced motion mode, and smooth transitions between different rain intensities.
+
+**Integration with Existing Systems**: Risk that the new stream-based architecture conflicts with existing performance optimizations and configuration systems. Mitigation involves careful integration testing and maintaining backward compatibility for configuration settings.
+
+**Starfield Physics Accuracy**: Risk of not properly replicating the Windows XP starfield behavior that users expect. Mitigation involves studying the original starfield implementation and iteratively adjusting acceleration curves and scaling ratios until the effect feels authentic.
+
+# Appendix  
+**Windows XP Starfield Reference**: Characters should accelerate from approximately 0.1 world units/second at the back to 15+ world units/second at the front. Scaling should follow perspective rules with characters at z=-100 being barely visible points and characters at z=10 being 2x normal size.
+
+**Stream Configuration**: Default streams should contain 8-12 characters each, with 20-40 active streams on screen simultaneously. Stream spacing should be random but avoid clustering. New streams should spawn every 100-300ms at random x/y positions within screen bounds.
+
+**Character Selection**: Each stream should use randomly selected Matrix characters (Katakana, alphanumeric, symbols) with possible variation in character types within the same stream. Maintain the existing character set management but apply it to stream-based spawning.
+
+**Performance Targets**: Maintain 60fps with 300+ active characters across 25+ streams on GTX 1060 equivalent hardware. Memory usage should remain under 200MB with continuous stream creation/destruction over extended periods.
+</PRD>

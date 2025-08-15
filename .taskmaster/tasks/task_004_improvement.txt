@@ -1,0 +1,31 @@
+# Task ID: 4
+# Title: Implement Starfield Acceleration Physics
+# Status: done
+# Dependencies: 3
+# Priority: high
+# Description: Replace constant velocity with exponential acceleration system mimicking Windows XP starfield behavior
+# Details:
+Implement exponential acceleration where streams start at 0.1 world units/second at z=-100 and accelerate to 15+ world units/second near the camera. Use acceleration formula: velocity = baseVelocity * Math.pow(2, (zPosition + 100) / 40) to create smooth exponential increase. Update stream movement to use current velocity rather than constant speed. This creates the classic starfield 'warp speed' effect where distant objects move slowly and nearby objects streak past rapidly.
+
+# Test Strategy:
+Verify streams start with slow movement at back. Confirm exponential velocity increase as streams approach. Test streams reach target velocity of 15+ units/second near camera. Validate smooth acceleration curve without jerky movements.
+
+# Subtasks:
+## 1. Replace Constant Velocity with Exponential Acceleration Formula [done]
+### Dependencies: None
+### Description: Implement the exponential acceleration formula velocity = baseVelocity * Math.pow(2, (zPosition + 100) / 40) to replace constant speed movement
+### Details:
+Replace the existing constant velocity system from Task 2 with exponential acceleration. Implement the formula where baseVelocity is 0.1 world units/second, and velocity increases exponentially based on z-position. Streams at z=-100 should start at 0.1 units/second and reach 15+ units/second as they approach the camera. Add velocity calculation method that takes current z-position as input and returns appropriate velocity value.
+
+## 2. Update Movement System to Use Current Velocity [done]
+### Dependencies: 4.1
+### Description: Modify the stream movement system to use dynamically calculated velocity instead of constant speed for each frame
+### Details:
+Update the animation loop and stream movement logic to calculate velocity for each stream based on its current z-position rather than using a fixed speed value. Modify the position update mechanism to call the velocity calculation function each frame and apply the result to stream movement. Ensure the movement system properly handles the transition from slow to fast speeds as streams progress forward.
+
+## 3. Fine-tune Acceleration Curve for Smooth Warp Speed Effect [done]
+### Dependencies: 4.2
+### Description: Optimize the acceleration parameters and curve to achieve smooth 'warp speed' effect without jarring movements
+### Details:
+Test and adjust the acceleration formula parameters to ensure smooth visual transitions. Fine-tune the base velocity, exponent base (currently 2), and scaling factor (currently 40) to achieve the desired warp speed effect that mimics Windows XP starfield behavior. Verify that acceleration feels natural without sudden jumps or stuttering. Test edge cases where streams transition between speed zones and ensure consistent frame-to-frame velocity changes.
+

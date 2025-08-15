@@ -1,0 +1,31 @@
+# Task ID: 9
+# Title: Implement Stream-Based Character Variation and Randomization
+# Status: done
+# Dependencies: 8
+# Priority: medium
+# Description: Add proper Matrix character selection and variation within streams using existing character set management
+# Details:
+Integrate existing Matrix character set (Katakana, alphanumeric, symbols) with stream-based spawning. Each stream should randomly select character types with possible variation within the same stream. Implement character cycling where characters in streams change periodically to create the authentic Matrix digital rain effect. Add character selection weights favoring Katakana characters (60%) with alphanumeric (30%) and symbols (10%). Ensure character selection maintains visual coherence within streams while providing enough variation.
+
+# Test Strategy:
+Verify streams use proper Matrix character sets. Confirm character distribution matches specified weights. Test character cycling creates dynamic visual interest. Validate character selection maintains stream visual coherence.
+
+# Subtasks:
+## 1. Integrate CharacterSetManager with Stream Spawning [done]
+### Dependencies: None
+### Description: Connect existing CharacterSetManager to stream creation process for proper Matrix character selection
+### Details:
+Modify stream creation logic to use CharacterSetManager for character selection instead of placeholder characters. Update StreamManager to initialize characters using proper Matrix character sets (Katakana, alphanumeric, symbols). Ensure each stream gets assigned appropriate characters from the available character pools during spawning.
+
+## 2. Implement Weighted Character Selection System [done]
+### Dependencies: 9.1
+### Description: Add character type weighting system with 60% Katakana, 30% alphanumeric, 10% symbols distribution
+### Details:
+Create weighted random selection algorithm that favors Katakana characters (60% probability), followed by alphanumeric characters (30%), and symbols (10%). Implement this selection during stream character initialization and ensure the distribution is maintained across all spawned streams. Add configuration options for adjusting weights if needed.
+
+## 3. Add Character Cycling System for Dynamic Effects [done]
+### Dependencies: 9.2
+### Description: Implement periodic character changes within streams to create authentic Matrix digital rain cycling
+### Details:
+Add character cycling mechanism where characters in streams periodically change to different characters from the same weighted pools. Implement timing system where characters cycle every 0.5-1.5 seconds with randomized intervals. Maintain visual coherence by keeping character types consistent within streams while allowing individual character variations. Ensure cycling creates dynamic visual interest without being too distracting.
+

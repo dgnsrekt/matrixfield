@@ -200,6 +200,61 @@ export class CharacterSetManager {
         return validation.valid;
     }
 
+    /**
+     * Validate character set against GeometryPool for renderability
+     * @param {string} setName - Name of character set to validate
+     * @param {GeometryPool} geometryPool - GeometryPool instance for validation
+     * @returns {Object} - Object with valid and invalid character arrays
+     */
+    validateCharacterSetAgainstGeometry(setName, geometryPool) {
+        const characters = this.getCharacterSet(setName);
+        
+        if (!geometryPool || !geometryPool.validateCharacters) {
+            console.warn('GeometryPool not available for character validation');
+            return { valid: characters, invalid: [], total: characters.length };
+        }
+
+        const results = geometryPool.validateCharacters(characters);
+        
+        console.log(`GeometryPool validation for "${setName}":`, {
+            total: results.total,
+            valid: results.valid.length,
+            invalid: results.invalid.length,
+            validPercentage: ((results.valid.length / results.total) * 100).toFixed(1) + '%'
+        });
+
+        if (results.invalid.length > 0) {
+            console.log(`Invalid characters in "${setName}":`, results.invalid);
+        }
+
+        return results;
+    }
+
+    /**
+     * Filter character set against GeometryPool and update the set with only valid characters
+     * @param {string} setName - Name of character set to filter
+     * @param {GeometryPool} geometryPool - GeometryPool instance for validation
+     * @returns {string[]} - Array of valid characters
+     */
+    filterCharacterSetAgainstGeometry(setName, geometryPool) {
+        const validation = this.validateCharacterSetAgainstGeometry(setName, geometryPool);
+        
+        if (validation.invalid.length > 0) {
+            console.log(`Filtering ${validation.invalid.length} geometry-invalid characters from "${setName}"`);
+            this.characterSets.set(setName, validation.valid);
+            
+            // Update usage stats to remove invalid characters
+            const stats = this.usageStats.get(setName);
+            if (stats && stats.characterFrequency) {
+                for (const invalidChar of validation.invalid) {
+                    stats.characterFrequency.delete(invalidChar);
+                }
+            }
+        }
+
+        return validation.valid;
+    }
+
     createCustomSet(name, characters, replace = false) {
         if (this.characterSets.has(name) && !replace) {
             console.warn(`Character set "${name}" already exists. Use replace=true to overwrite.`);

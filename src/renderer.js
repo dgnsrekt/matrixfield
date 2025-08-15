@@ -47,6 +47,13 @@ export class WebGLRenderer {
     }
 
     createRenderer() {
+        // Check for existing canvas and clean it up
+        const existingCanvas = document.querySelector('canvas');
+        if (existingCanvas && existingCanvas.parentNode) {
+            console.warn('Removing existing canvas to prevent context conflicts');
+            existingCanvas.parentNode.removeChild(existingCanvas);
+        }
+        
         const rendererConfig = {
             antialias: true,
             alpha: true,
@@ -54,16 +61,45 @@ export class WebGLRenderer {
             stencil: false,
             depth: true,
             logarithmicDepthBuffer: false,
-            preserveDrawingBuffer: false
+            preserveDrawingBuffer: false,
+            failIfMajorPerformanceCaveat: false // Allow fallback to software rendering
         };
 
-        this.renderer = new THREE.WebGLRenderer(rendererConfig);
+        try {
+            this.renderer = new THREE.WebGLRenderer(rendererConfig);
+        } catch (error) {
+            console.warn('WebGL renderer creation failed, trying with reduced settings:', error);
+            // Fallback configuration
+            const fallbackConfig = {
+                antialias: false,
+                alpha: false,
+                powerPreference: 'default',
+                stencil: false,
+                depth: true,
+                logarithmicDepthBuffer: false,
+                preserveDrawingBuffer: false,
+                failIfMajorPerformanceCaveat: false
+            };
+            this.renderer = new THREE.WebGLRenderer(fallbackConfig);
+        }
         
         if (!this.renderer) {
             throw new Error('Failed to create Three.js WebGL renderer');
         }
 
         this.canvas = this.renderer.domElement;
+        
+        // Add context loss/restore handlers
+        this.canvas.addEventListener('webglcontextlost', (event) => {
+            event.preventDefault();
+            console.warn('WebGL context lost');
+            window.dispatchEvent(new CustomEvent('webgl-context-lost'));
+        });
+        
+        this.canvas.addEventListener('webglcontextrestored', () => {
+            console.log('WebGL context restored');
+            window.dispatchEvent(new CustomEvent('webgl-context-restored'));
+        });
     }
 
     configureRenderer() {

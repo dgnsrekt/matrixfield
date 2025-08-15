@@ -1,0 +1,31 @@
+# Task ID: 2
+# Title: Implement Basic Forward Z-Axis Movement for Character Streams
+# Status: done
+# Dependencies: 1
+# Priority: high
+# Description: Add fundamental 3D movement system where character streams move from far z-plane toward camera with constant velocity
+# Details:
+Implement basic forward movement along z-axis for all character streams with constant velocity of 2-3 world units per second. Update stream positions in the animation loop, moving entire streams forward while maintaining character spacing within streams. Add stream recycling when streams pass the camera position (z > 10). Implement continuous spawning of new streams at the back to maintain stream density. This creates the basic 3D motion effect before adding acceleration physics.
+
+# Test Strategy:
+Verify streams move consistently toward camera. Confirm stream recycling works when passing camera. Test continuous spawning maintains target stream count. Validate character relative positions remain stable within moving streams.
+
+# Subtasks:
+## 1. Implement Constant Velocity Z-Axis Movement [done]
+### Dependencies: None
+### Description: Add basic forward movement along z-axis for all character streams with constant velocity of 2-3 world units per second
+### Details:
+Implement constant velocity movement system that updates all stream positions in the animation loop. Each stream should move forward along the z-axis at 2-3 world units per second while maintaining character spacing within streams. Update the StreamManager to handle position updates and ensure smooth, consistent movement for all active streams.
+
+## 2. Add Stream Recycling System [done]
+### Dependencies: 2.1
+### Description: Implement stream recycling when streams pass the camera position (z > 10)
+### Details:
+Create recycling system that detects when streams have moved past the camera (z-position > 10) and resets them to the back of the scene. Implement cleanup logic to handle stream lifecycle and ensure proper resource management. The recycling system should seamlessly move streams from front to back without visual disruption.
+
+## 3. Create Continuous Spawning System [done]
+### Dependencies: 2.2
+### Description: Implement continuous spawning of new streams at the back to maintain target stream density
+### Details:
+Develop spawning system that maintains consistent stream density by creating new streams at the back of the scene as others are recycled. Monitor active stream count and spawn new streams as needed to maintain target density. Ensure spawning system works efficiently with the recycling system to create seamless continuous movement effect.
+

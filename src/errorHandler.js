@@ -246,6 +246,50 @@ export class ErrorHandler {
         this.handleHealthStatus();
     }
     
+    // Update system health based on error category
+    updateSystemHealth(category, errorInfo) {
+        try {
+            switch (category) {
+                case 'WebGL':
+                case 'WebGL Context':
+                    this.systemHealth.webgl = errorInfo.severity === 'critical' ? 'critical' : 'warning';
+                    break;
+                    
+                case 'Performance':
+                case 'Performance System Update':
+                case 'Matrix Rain Update':
+                case 'StreamManager Update':
+                    this.systemHealth.performance = errorInfo.severity === 'critical' ? 'critical' : 'warning';
+                    break;
+                    
+                case 'Memory':
+                case 'Resource Loading':
+                    this.systemHealth.memory = errorInfo.severity === 'critical' ? 'critical' : 'warning';
+                    break;
+                    
+                case 'Update Loop Critical':
+                    // Critical update loop errors affect overall system
+                    this.systemHealth.overall = 'critical';
+                    this.systemHealth.webgl = 'critical';
+                    this.systemHealth.performance = 'critical';
+                    break;
+                    
+                default:
+                    // Generic errors affect overall health
+                    if (errorInfo.severity === 'critical') {
+                        this.systemHealth.overall = 'warning';
+                    }
+                    break;
+            }
+            
+            // Recalculate overall health after update
+            this.calculateOverallHealth();
+            
+        } catch (error) {
+            console.error('Error updating system health:', error);
+        }
+    }
+    
     // Check WebGL context health
     checkWebGLHealth() {
         try {
@@ -264,7 +308,13 @@ export class ErrorHandler {
             // Test basic WebGL functionality
             const error = gl.getError();
             if (error !== gl.NO_ERROR) {
-                this.systemHealth.webgl = 'warning';
+                // Don't immediately mark as critical for common errors
+                if (error === gl.INVALID_FRAMEBUFFER_OPERATION) {
+                    this.systemHealth.webgl = 'warning'; // Framebuffer errors are warnings, not critical
+                } else {
+                    this.systemHealth.webgl = 'warning';
+                }
+                console.warn('WebGL error detected:', this.getWebGLErrorName(error));
             } else {
                 this.systemHealth.webgl = 'good';
             }
@@ -338,6 +388,20 @@ export class ErrorHandler {
         } else {
             this.systemHealth.overall = 'unknown';
         }
+    }
+    
+    // Get readable WebGL error name
+    getWebGLErrorName(error) {
+        const errorNames = {
+            0x0500: 'GL_INVALID_ENUM',
+            0x0501: 'GL_INVALID_VALUE', 
+            0x0502: 'GL_INVALID_OPERATION',
+            0x0503: 'GL_STACK_OVERFLOW',
+            0x0504: 'GL_STACK_UNDERFLOW',
+            0x0505: 'GL_OUT_OF_MEMORY',
+            0x0506: 'GL_INVALID_FRAMEBUFFER_OPERATION'
+        };
+        return errorNames[error] || `GL_ERROR_${error.toString(16)}`;
     }
     
     // Handle system health status

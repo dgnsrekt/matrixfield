@@ -52,6 +52,11 @@ export class CharacterSystem {
                 this.geometryPool = new GeometryPool(this.characterGeometry, this.geometryOptimizer);
             }
 
+            // Validate and filter character sets against available geometry
+            if (this.geometryPool) {
+                this.validateAndFilterCharacterSets();
+            }
+
             // Set active character set
             this.characterSetManager.setActiveCharacterSet(this.config.defaultCharacterSet);
 
@@ -310,6 +315,38 @@ export class CharacterSystem {
     // Utility methods for easy access
     isReady() {
         return this.isInitialized && this.fontSystem && this.fontSystem.isInitialized();
+    }
+
+    /**
+     * Validate and filter all character sets against available geometry
+     * This ensures only renderable characters are used in the application
+     */
+    validateAndFilterCharacterSets() {
+        if (!this.geometryPool || !this.characterSetManager) {
+            console.warn('Cannot validate character sets: GeometryPool or CharacterSetManager not available');
+            return;
+        }
+
+        console.log('Validating character sets against available geometry...');
+        
+        // Get all character set names
+        const characterSetNames = this.characterSetManager.getCharacterSetNames();
+        
+        // Validate and filter each character set
+        for (const setName of characterSetNames) {
+            // Skip custom sets for now - focus on the core sets
+            if (this.characterSetManager.customSets?.has(setName)) {
+                continue;
+            }
+            
+            try {
+                this.characterSetManager.filterCharacterSetAgainstGeometry(setName, this.geometryPool);
+            } catch (error) {
+                console.error(`Failed to validate character set "${setName}":`, error);
+            }
+        }
+
+        console.log('Character set validation completed');
     }
 
     getRandomMatrixCharacter() {
